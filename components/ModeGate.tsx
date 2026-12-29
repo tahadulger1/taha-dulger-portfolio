@@ -1,6 +1,6 @@
 'use client';
 
-import {useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ReactNode} from 'react';
+import {useCallback, useEffect, useLayoutEffect, useState, type ComponentType, type ReactNode} from 'react';
 import type {Locale} from '@/content';
 import {applyMode, changeMode, detectMode, hasBooted, markBooted, onModeChange, type Mode} from '@/lib/mode';
 
@@ -32,7 +32,6 @@ export default function ModeGate({
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [bootOver, setBootOver] = useState(false);
   const [cafeGone, setCafeGone] = useState(false);
-  const pendingHash = useRef<string | undefined>(undefined);
 
   useIsomorphicLayoutEffect(() => {
     const enter = (next: Mode) => {
@@ -46,22 +45,12 @@ export default function ModeGate({
       }
     };
     enter(detectMode());
-    const stop = onModeChange(({mode: next, hash}) => {
-      pendingHash.current = hash;
-      enter(next);
-    });
+    const stop = onModeChange(enter);
     return () => {
       stop();
       applyMode('web');
     };
   }, []);
-
-  // Web sayfasına belirli bir bölümden dönülüyorsa oraya kaydır.
-  useEffect(() => {
-    if (mode !== 'web' || !pendingHash.current) return;
-    document.getElementById(pendingHash.current)?.scrollIntoView();
-    pendingHash.current = undefined;
-  }, [mode]);
 
   useEffect(() => {
     if (mode !== 'pc' || loaded) return;

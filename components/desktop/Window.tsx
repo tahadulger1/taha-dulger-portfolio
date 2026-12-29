@@ -1,5 +1,6 @@
 import {useText} from './text';
 import {memo, useLayoutEffect, useMemo, useRef, type Dispatch, type PointerEvent as ReactPointerEvent} from 'react';
+import {useWindowTitle} from './context';
 import {Icon} from './icons';
 import {flyFromButton, flyToButton, resizeFrom} from './motion';
 import {apps, type AppId} from './registry';
@@ -35,11 +36,10 @@ type Props = {
 
 function Window({win, active, z, area, dispatch, onClose}: Props) {
   const t = useText('Window');
-  const names = useText('Apps');
   const ref = useRef<HTMLDivElement>(null);
   const {id, rect, minimized, maximized} = win;
   const {icon, Content} = apps[id];
-  const title = names(id);
+  const title = useWindowTitle()(id);
 
   // İçerik, sürükleme ve odak değişimlerinde yeniden çizilmez.
   const content = useMemo(() => <Content />, [Content]);

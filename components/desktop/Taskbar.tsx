@@ -3,7 +3,7 @@ import {useEffect, useState, type Dispatch} from 'react';
 import {profile, type Locale} from '@/content';
 import {Link} from '@/i18n/routing';
 import {Avatar} from '../retro/art';
-import {useDesktop} from './context';
+import {useDesktop, useWindowTitle} from './context';
 import {Icon} from './icons';
 import {apps, type AppId} from './registry';
 import {useMenu} from './useMenu';
@@ -104,7 +104,7 @@ export default function Taskbar({
   dispatch: Dispatch<WindowsAction>;
 }) {
   const t = useText('Taskbar');
-  const names = useText('Apps');
+  const title = useWindowTitle();
   const locale = useLocale();
   const other: Locale = locale === 'tr' ? 'en' : 'tr';
 
@@ -133,7 +133,7 @@ export default function Taskbar({
               onClick={() => dispatch({type: active === win.id ? 'minimize' : 'focus', id: win.id})}
             >
               <Icon id={apps[win.id].icon} size={20} />
-              <span>{names(win.id)}</span>
+              <span>{title(win.id)}</span>
             </button>
           </li>
         ))}

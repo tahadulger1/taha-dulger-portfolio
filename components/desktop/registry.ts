@@ -1,15 +1,14 @@
 import type {ComponentType} from 'react';
+import Computer from './apps/Computer';
+import Documents from './apps/Documents';
+import EggField from './apps/EggField';
+import Internet from './apps/Internet';
+import Messenger from './apps/Messenger';
+import Notepad from './apps/Notepad';
+import Pictures from './apps/Pictures';
+import Projects from './apps/Projects';
 import ReadMe from './apps/ReadMe';
-import {
-  ComputerSoon,
-  DocumentsSoon,
-  EggFieldSoon,
-  InternetSoon,
-  MessengerSoon,
-  PicturesSoon,
-  ProjectsSoon,
-  RecycleSoon
-} from './apps/ComingSoon';
+import Recycle from './apps/Recycle';
 import WallpaperPicker from './apps/WallpaperPicker';
 import type {IconId} from './icons';
 
@@ -18,14 +17,15 @@ type AppDefinition = {icon: IconId; size: {w: number; h: number}; Content: Compo
 /** Her programın adı `messages/desktop/*.json` içindeki Apps altında durur. */
 export const apps = {
   readme: {icon: 'readme', size: {w: 640, h: 650}, Content: ReadMe},
-  projects: {icon: 'projects', size: {w: 480, h: 330}, Content: ProjectsSoon},
-  pictures: {icon: 'pictures', size: {w: 480, h: 330}, Content: PicturesSoon},
-  documents: {icon: 'documents', size: {w: 480, h: 330}, Content: DocumentsSoon},
-  computer: {icon: 'computer', size: {w: 480, h: 330}, Content: ComputerSoon},
-  internet: {icon: 'internet', size: {w: 480, h: 330}, Content: InternetSoon},
-  messenger: {icon: 'messenger', size: {w: 480, h: 330}, Content: MessengerSoon},
-  eggfield: {icon: 'eggfield', size: {w: 480, h: 330}, Content: EggFieldSoon},
-  recycle: {icon: 'recycle', size: {w: 480, h: 330}, Content: RecycleSoon},
+  projects: {icon: 'projects', size: {w: 760, h: 520}, Content: Projects},
+  pictures: {icon: 'pictures', size: {w: 760, h: 580}, Content: Pictures},
+  documents: {icon: 'documents', size: {w: 760, h: 540}, Content: Documents},
+  computer: {icon: 'computer', size: {w: 640, h: 620}, Content: Computer},
+  internet: {icon: 'internet', size: {w: 980, h: 660}, Content: Internet},
+  messenger: {icon: 'messenger', size: {w: 480, h: 620}, Content: Messenger},
+  eggfield: {icon: 'eggfield', size: {w: 480, h: 330}, Content: EggField},
+  recycle: {icon: 'recycle', size: {w: 600, h: 470}, Content: Recycle},
+  notepad: {icon: 'readme', size: {w: 540, h: 430}, Content: Notepad},
   wallpaper: {icon: 'wallpaper', size: {w: 520, h: 450}, Content: WallpaperPicker}
 } satisfies Record<string, AppDefinition>;
 

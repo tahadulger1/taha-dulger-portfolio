@@ -4,6 +4,20 @@ import type {ReactElement} from 'react';
 const O = '#1b2a4a';
 
 const art = {
+  folder: (
+    <>
+      <path d="M3 12q0-3 3-3h12l4 5h20q3 0 3 3v6H3Z" fill="#e79a1c" stroke={O} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M3 20h42l-3 20q0 2-2 2H7q-2 0-2-2Z" fill="#ffd04a" stroke={O} strokeWidth="2.5" strokeLinejoin="round" />
+    </>
+  ),
+  drive: (
+    <>
+      <path d="M10 13h28l7 15H3Z" fill="#ece6d2" stroke={O} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M3 28h42v11H3Z" fill="#cbc4ab" stroke={O} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M9 34h16" stroke={O} strokeWidth="2.5" />
+      <circle cx="38" cy="33.5" r="2.5" fill="#4fbf2a" stroke={O} strokeWidth="1.5" />
+    </>
+  ),
   readme: (
     <>
       <path d="M10 4h20l9 9v31H10Z" fill="#fffef2" stroke={O} strokeWidth="2.5" strokeLinejoin="round" />

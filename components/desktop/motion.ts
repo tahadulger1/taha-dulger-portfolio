@@ -38,6 +38,16 @@ export function resizeFrom(win: HTMLElement, before: DOMRect) {
   win.animate([box(before), box(after)], {duration: 180, easing: EASE});
 }
 
+/** Messenger titreşimi. */
+export function shake(win: HTMLElement | null) {
+  if (!win || reducedMotion()) return;
+  const offsets = [0, -9, 8, -7, 7, -5, 4, -2, 0];
+  win.animate(
+    offsets.map((x, i) => ({transform: `translate(${x}px, ${i % 2 ? 4 : -4}px)`})),
+    {duration: 450, easing: 'linear'}
+  );
+}
+
 export function vanish(win: HTMLElement | null, done: () => void) {
   if (!win || reducedMotion()) return done();
   win

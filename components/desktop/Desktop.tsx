@@ -20,6 +20,7 @@ import {vanish} from './motion';
 import {apps, desktopApps, type AppId} from './registry';
 import Taskbar from './Taskbar';
 import {useMenu} from './useMenu';
+import {useOpen} from './useOpen';
 import Wallpaper, {wallpapers, type WallpaperId} from './Wallpaper';
 import Window from './Window';
 import {activeWindow, windowsReducer, type Area} from './windows';
@@ -72,26 +73,35 @@ function Desktop() {
   const areaRef = useRef(area);
   areaRef.current = area;
 
-  const openApp = useCallback((id: AppId) => {
+  const [paths, setPaths] = useState<DesktopApi['paths']>({});
+
+  const setPath = useCallback((id: AppId, path: string) => setPaths((all) => ({...all, [id]: path})), []);
+
+  const openApp = useCallback((id: AppId, path?: string) => {
+    if (path !== undefined) setPath(id, path);
     dispatch({type: 'open', id, size: apps[id].size, area: areaRef.current});
-  }, []);
+  }, [setPath]);
 
   const closeApp = useCallback((id: AppId) => {
-    vanish(document.getElementById(`win-${id}`), () => dispatch({type: 'close', id}));
+    vanish(document.getElementById(`win-${id}`), () => {
+      dispatch({type: 'close', id});
+      setPaths(({[id]: _closed, ...others}) => others);
+    });
   }, []);
 
   const api = useMemo<DesktopApi>(
     () => ({
       openApp,
-      // Belirli bir bölüme gidiliyorsa bu kalıcı bir tercih sayılmaz.
-      goToWeb: (section) => changeMode('web', {hash: section, remember: !section}),
+      paths,
+      setPath,
+      goToWeb: () => changeMode('web'),
       wallpaper,
       setWallpaper: (id) => {
         setWallpaperState(id);
         store.set(WALLPAPER_KEY, id);
       }
     }),
-    [openApp, wallpaper]
+    [openApp, paths, setPath, wallpaper]
   );
 
   useEffect(() => openApp('readme'), [openApp]);
@@ -108,7 +118,10 @@ function Desktop() {
 
   useEffect(() => {
     if (store.get(HINT_KEY) || window.matchMedia('(pointer: coarse)').matches) return;
-    const timer = window.setTimeout(() => setHint(true), 1500);
+    const timer = window.setTimeout(() => {
+      // Bu arada bir simge açıldıysa ipucuna gerek kalmadı.
+      if (!store.get(HINT_KEY)) setHint(true);
+    }, 1500);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -129,6 +142,13 @@ function Desktop() {
     }
     lastActive.current = active;
   }, [active]);
+
+  // Pencere içinde yer değişince tıklanan düğme kaybolabilir; odak pencerede kalsın.
+  useEffect(() => {
+    if (active && document.activeElement === document.body) {
+      document.getElementById(`win-${active}`)?.focus({preventScroll: true});
+    }
+  }, [paths, active]);
 
   useEffect(() => {
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
@@ -199,7 +219,7 @@ function Icons({blink, onOpen}: {blink: boolean; onOpen: () => void}) {
   const names = useText('Apps');
   const locale = useLocale();
   const {openApp} = useDesktop();
-  const pointer = useRef('mouse');
+  const onOpenIcon = useOpen();
 
   const open = (id: AppId) => {
     onOpen();
@@ -224,12 +244,7 @@ function Icons({blink, onOpen}: {blink: boolean; onOpen: () => void}) {
               type="button"
               id={`icon-${id}`}
               className={s.icon}
-              onPointerDown={(event) => {
-                pointer.current = event.pointerType;
-              }}
-              onDoubleClick={() => pointer.current === 'mouse' && open(id)}
-              // Fare çift tıklar; klavye (detail 0) ve dokunma tek seferde açar.
-              onClick={(event) => (event.detail === 0 || pointer.current !== 'mouse') && open(id)}
+              {...onOpenIcon(() => open(id))}
             >
               <Icon id={apps[id].icon} />
               <span>{names(id)}</span>

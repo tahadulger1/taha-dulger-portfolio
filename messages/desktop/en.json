@@ -15,7 +15,8 @@
     "eggfield": "Egg Field",
     "recycle": "Recycle Bin",
     "wallpaper": "Wallpaper",
-    "cv": "Quick CV"
+    "cv": "Quick CV",
+    "notepad": "About the Project.txt"
   },
   "Window": {
     "minimize": "Minimise",
@@ -58,9 +59,7 @@
   },
   "Soon": {
     "title": "Setup in progress",
-    "text": "This program isn’t installed yet. The café owner is looking for the floppy disk.",
-    "withSection": "This window isn’t ready yet. For now the same content lives on the web page.",
-    "open": "Open it on the web page"
+    "text": "This program isn’t installed yet. The café owner is looking for the floppy disk."
   },
   "Wallpaper": {
     "pick": "Pick a view",
@@ -68,5 +67,111 @@
     "sunset": "Sunset",
     "night": "Night",
     "snow": "Snow"
+  },
+  "Explorer": {
+    "back": "Back",
+    "address": "Address",
+    "desktop": "Desktop",
+    "details": "Details",
+    "seeAlso": "Other places"
+  },
+  "Projects": {
+    "intro": "Every project is a folder. Go on, rummage around; you can’t break anything.",
+    "new": "NEW!",
+    "inProgress": "Under construction",
+    "tech": "Built with",
+    "kind": "Type",
+    "about": "About the Project.txt",
+    "picture": "Screenshot",
+    "drawing": "Illustration",
+    "site": "Open the site",
+    "openTab": "Open in a new tab",
+    "openTabLabel": "Open {name} in a new tab"
+  },
+  "Pictures": {
+    "intro": "Screenshots and a few illustrations. No holiday photos.",
+    "all": "All pictures",
+    "previous": "Previous",
+    "next": "Next",
+    "play": "Start slideshow",
+    "pause": "Pause slideshow",
+    "position": "{at} / {total}",
+    "folder": "Open the project folder"
+  },
+  "Documents": {
+    "intro": "The serious stuff lives here.",
+    "experience": "Experience",
+    "school": "School",
+    "program": "Programmes",
+    "cardNote": "These are information cards, not the documents themselves.",
+    "grade": "Grade average"
+  },
+  "Computer": {
+    "system": "System properties",
+    "user": "Registered to",
+    "role": "Runs as",
+    "place": "Located in",
+    "status": "Status",
+    "statusValue": "Open to new projects",
+    "fuel": "Power supply",
+    "fuelValue": "Strong Turkish tea",
+    "drives": "Skills on the drives",
+    "note": "No usage bars. I don’t know what “87% React” means either."
+  },
+  "Internet": {
+    "home": "Home page",
+    "reload": "Reload",
+    "address": "Address",
+    "homeAddress": "desk7://home",
+    "title": "Welcome to the Internet",
+    "intro": "The modem is connected and the phone line is busy. Pick a site.",
+    "loading": "Loading the page",
+    "live": "This is the live site. If it doesn’t load, try a new tab.",
+    "shot": "This site doesn’t allow itself to be opened in a window. You’re looking at a picture of it.",
+    "shotAlt": "Full-page picture of the {name} home page",
+    "liveBadge": "Live",
+    "shotBadge": "Picture"
+  },
+  "Messenger": {
+    "status": "Open to new projects",
+    "auto": "Automatic message",
+    "hello": "hey, welcome! wats up?",
+    "how": "Write below and your email app opens with the message ready. Pressing send is up to you.",
+    "topics": "Topic",
+    "message": "Your message",
+    "send": "Send by email",
+    "nudge": "Send a nudge",
+    "nudged": "You sent a nudge. It was your own screen that shook.",
+    "sent": "Your email app should be open. If it isn’t, copy the address and write from there.",
+    "copy": "Copy the address",
+    "copied": "Address copied.",
+    "copyFailed": "Couldn’t copy. You can select the address and copy it yourself.",
+    "log": "Conversation",
+    "elsewhere": "Elsewhere",
+    "topic": {
+      "project": {
+        "label": "Project",
+        "subject": "I have a project",
+        "text": "Hi Taha, I have a project in mind: "
+      },
+      "job": {
+        "label": "Job offer",
+        "subject": "Job offer",
+        "text": "Hi Taha, we’d like to work with you. In short, the job is: "
+      },
+      "hello": {
+        "label": "Just hello",
+        "subject": "Hello from Desk 7",
+        "text": "Hi Taha, I had a look around your site. "
+      }
+    }
+  },
+  "Recycle": {
+    "intro": "Ideas that started with a burst of excitement and were dropped a day or two later.",
+    "life": "Lifespan",
+    "lifeValue": "1-2 days",
+    "why": "Why is it here?",
+    "empty": "Empty the bin",
+    "emptied": "Cannot empty the bin: the memories are in use by another program."
   }
 }

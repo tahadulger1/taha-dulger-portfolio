@@ -15,7 +15,8 @@
     "eggfield": "Yumurta Tarlası",
     "recycle": "Geri Dönüşüm Kutusu",
     "wallpaper": "Duvar kâğıdı",
-    "cv": "Hızlı CV"
+    "cv": "Hızlı CV",
+    "notepad": "Proje Hakkında.txt"
   },
   "Window": {
     "minimize": "Simge durumuna küçült",
@@ -58,9 +59,7 @@
   },
   "Soon": {
     "title": "Kurulum sürüyor",
-    "text": "Bu program henüz kurulmadı. Kafenin sahibi disketi arıyor.",
-    "withSection": "Bu pencere henüz hazır değil. Aynı içerik şimdilik web sayfasında duruyor.",
-    "open": "Web sayfasında aç"
+    "text": "Bu program henüz kurulmadı. Kafenin sahibi disketi arıyor."
   },
   "Wallpaper": {
     "pick": "Bir manzara seç",
@@ -68,5 +67,111 @@
     "sunset": "Gün batımı",
     "night": "Gece",
     "snow": "Kar"
+  },
+  "Explorer": {
+    "back": "Geri",
+    "address": "Adres",
+    "desktop": "Masaüstü",
+    "details": "Ayrıntılar",
+    "seeAlso": "Diğer yerler"
+  },
+  "Projects": {
+    "intro": "Her proje bir klasör. Aç, karıştır; hiçbir şeyi bozamazsın.",
+    "new": "YENİ!",
+    "inProgress": "Yapım aşamasında",
+    "tech": "Kullanılanlar",
+    "kind": "Tür",
+    "about": "Proje Hakkında.txt",
+    "picture": "Ekran görüntüsü",
+    "drawing": "Temsilî çizim",
+    "site": "Siteyi aç",
+    "openTab": "Yeni sekmede aç",
+    "openTabLabel": "{name} sitesini yeni sekmede aç"
+  },
+  "Pictures": {
+    "intro": "Ekran görüntüleri ve birkaç temsilî çizim. Tatil fotoğrafı yok.",
+    "all": "Bütün görseller",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "play": "Slayt gösterisini başlat",
+    "pause": "Slayt gösterisini durdur",
+    "position": "{at} / {total}",
+    "folder": "Proje klasörünü aç"
+  },
+  "Documents": {
+    "intro": "Ciddi işler bu klasörde.",
+    "experience": "Deneyim",
+    "school": "Okul",
+    "program": "Programlar",
+    "cardNote": "Bunlar bilgi kartıdır, belgenin kendisi değildir.",
+    "grade": "Not ortalaması"
+  },
+  "Computer": {
+    "system": "Sistem özellikleri",
+    "user": "Kayıtlı kullanıcı",
+    "role": "Görevi",
+    "place": "Bulunduğu yer",
+    "status": "Durum",
+    "statusValue": "Yeni projelere açık",
+    "fuel": "Güç kaynağı",
+    "fuelValue": "Demli çay",
+    "drives": "Sürücülerdeki yetenekler",
+    "note": "Doluluk çubuğu yok. “%87 React” ne demek, ben de bilmiyorum."
+  },
+  "Internet": {
+    "home": "Ana sayfa",
+    "reload": "Yenile",
+    "address": "Adres",
+    "homeAddress": "masa7://ana-sayfa",
+    "title": "İnternete hoş geldin",
+    "intro": "Modem bağlandı, telefon hattı meşgul. Bir site seç.",
+    "loading": "Sayfa yükleniyor",
+    "live": "Site canlı çalışıyor. Açılmazsa yeni sekmede dene.",
+    "shot": "Bu site pencere içinde açılmaya izin vermiyor. Gördüğün, sayfanın görüntüsü.",
+    "shotAlt": "{name} ana sayfasının tam görüntüsü",
+    "liveBadge": "Canlı",
+    "shotBadge": "Görüntü"
+  },
+  "Messenger": {
+    "status": "Yeni projelere açık",
+    "auto": "Otomatik mesaj",
+    "hello": "slm, hoş geldin! Nbr?",
+    "how": "Aşağıya yaz, e-posta uygulaman mesajın hazır hâlde açılsın. Göndermek sana kalıyor.",
+    "topics": "Konu",
+    "message": "Mesajın",
+    "send": "E-postayla gönder",
+    "nudge": "Titreşim gönder",
+    "nudged": "Titreşim gönderdin. Sallanan yine senin ekranın oldu.",
+    "sent": "E-posta uygulaman açılmış olmalı. Açılmadıysa adresi kopyalayıp oradan yazabilirsin.",
+    "copy": "Adresi kopyala",
+    "copied": "Adres kopyalandı.",
+    "copyFailed": "Kopyalanamadı. Adresi seçip elle kopyalayabilirsin.",
+    "log": "Yazışma",
+    "elsewhere": "Başka yerlerde",
+    "topic": {
+      "project": {
+        "label": "Proje",
+        "subject": "Bir projem var",
+        "text": "Merhaba Taha, aklımda bir proje var: "
+      },
+      "job": {
+        "label": "İş teklifi",
+        "subject": "İş teklifi",
+        "text": "Merhaba Taha, seninle çalışmak isteriz. Kısaca iş şu: "
+      },
+      "hello": {
+        "label": "Selam",
+        "subject": "Masa 7’den selam",
+        "text": "Selam Taha, siteni gezdim. "
+      }
+    }
+  },
+  "Recycle": {
+    "intro": "Bir hevesle başlayan, bir iki gün takılıp bıraktığımız fikirler.",
+    "life": "Ömrü",
+    "lifeValue": "1-2 gün",
+    "why": "Neden burada?",
+    "empty": "Kutuyu boşalt",
+    "emptied": "Kutu boşaltılamadı: hatıralar başka bir program tarafından kullanılıyor."
   }
 }

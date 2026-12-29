@@ -17,12 +17,13 @@ export function TextProvider({locale, messages, children}: {locale: Locale; mess
 
 export const useLocale = () => useContext(TextContext).locale;
 
-/** `const t = useText('Window'); t('close')`. İç içe anahtar: `t('hints.cv')`. */
+/** `t('close')`, iç içe anahtar `t('hints.cv')`, değer yerleştirme `t('visit', {name})`. */
 export function useText(namespace: string) {
   const {messages} = useContext(TextContext);
-  return (key: string) => {
+  return (key: string, values: Record<string, string> = {}) => {
     const path = `${namespace}.${key}`;
     const text = path.split('.').reduce<unknown>((node, part) => (node as Messages | undefined)?.[part], messages);
-    return typeof text === 'string' ? text : path;
+    if (typeof text !== 'string') return path;
+    return text.replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
   };
 }

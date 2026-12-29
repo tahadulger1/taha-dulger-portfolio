@@ -17,6 +17,11 @@ export type Project = {
   url?: string;
   /** Bağlantı yoksa ziyaretçiye söylenecek sebep. */
   noLink?: Localized;
+  /**
+   * Masaüstündeki tarayıcıda gösterilecek tam sayfa görüntüsü. Yalnızca pencere içinde
+   * açılmaya izin vermeyen siteler için; yoksa `url` canlı açılır.
+   */
+  pageShot?: {src: string; width: number; height: number};
   /** Ekran görüntüsü varsa `image`, yoksa temsilî çizim için `cover`. */
   image?: {src: string; alt: Localized};
   cover?: CoverId;

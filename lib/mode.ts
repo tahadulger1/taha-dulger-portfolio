@@ -9,8 +9,6 @@ export const BOOT_KEY = 'masa7:booted';
 const EVENT = 'masa7:mode-change';
 const PC_QUERY = '(min-width: 1024px) and (pointer: fine)';
 
-export type ModeChange = {mode: Mode; hash?: string};
-
 function read(key: string) {
   try {
     return localStorage.getItem(key);
@@ -37,13 +35,13 @@ export const hasBooted = () => read(BOOT_KEY) === '1';
 export const markBooted = () => write(BOOT_KEY, '1');
 
 /** Görünümü değiştirir. `remember` kapalıysa seçim sonraki ziyarete taşınmaz. */
-export function changeMode(mode: Mode, {hash, remember = true}: {hash?: string; remember?: boolean} = {}) {
+export function changeMode(mode: Mode, {remember = true}: {remember?: boolean} = {}) {
   if (remember) write(MODE_KEY, mode);
-  window.dispatchEvent(new CustomEvent<ModeChange>(EVENT, {detail: {mode, hash}}));
+  window.dispatchEvent(new CustomEvent<Mode>(EVENT, {detail: mode}));
 }
 
-export function onModeChange(listener: (change: ModeChange) => void) {
-  const handler = (event: Event) => listener((event as CustomEvent<ModeChange>).detail);
+export function onModeChange(listener: (mode: Mode) => void) {
+  const handler = (event: Event) => listener((event as CustomEvent<Mode>).detail);
   window.addEventListener(EVENT, handler);
   return () => window.removeEventListener(EVENT, handler);
 }

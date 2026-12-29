@@ -139,3 +139,6 @@
 .wallpapers input:checked ~ span {
   font-weight: 700;
 }
+.note .noteAction {
+  margin-top: 16px;
+}

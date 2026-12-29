@@ -65,6 +65,7 @@ export const projects: Project[] = [
     },
     tech: {tr: ['Next.js', 'React'], en: ['Next.js', 'React']},
     url: 'https://optimi.gg',
+    pageShot: {src: '/images/optimi-gg-tam.webp', width: 1100, height: 2608},
     image: {
       src: '/images/optimi-gg.webp',
       alt: {
@@ -88,6 +89,7 @@ export const projects: Project[] = [
     },
     tech: {tr: ['JavaScript', 'Vite', 'WebGL', 'GSAP'], en: ['JavaScript', 'Vite', 'WebGL', 'GSAP']},
     url: 'https://giresunyumurta.com',
+    pageShot: {src: '/images/giresun-yumurta-tam.webp', width: 1100, height: 9420},
     image: {
       src: '/images/giresun-yumurta.webp',
       alt: {
