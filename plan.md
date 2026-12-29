@@ -24,6 +24,8 @@ Tek site, iki nostalji:
 | Okul | OMÜ Ön-Yüz Yazılım Geliştirme, mezun, 3,50 / 4,00 |
 | ERP görseli | Uydurma veriyle yeniden üretilecek |
 | BitKesit | Sitede yer almayacak |
+| Dol-Sef | Canlı bağlantısıyla yer alacak |
+| Deneyim | Staj ve OMÜ Bilgi İşlem dahil |
 | Eksik içerik | Metin ve görseller üretilecek, gerçek belge taklidi üretilmeyecek |
 
 ## 3. PC deneyimi
@@ -42,7 +44,7 @@ Toplam en fazla 3 saniye sürer, tıklayınca geçilir, ikinci ziyarette atlanı
 | Beni Oku.txt | Hakkımda, çalışma biçimim |
 | Projelerim | Her proje bir klasör |
 | Görsellerim | Proje görselleri, slayt gösterisi |
-| Belgelerim | Eğitim, programlar, CV |
+| Belgelerim | Eğitim, deneyim, programlar, CV |
 | Bilgisayarım | Yetenekler, "sistem özellikleri" ve disk sürücüleri olarak |
 | Internet | Projeleri gösteren eski tarayıcı |
 | Messenger | İletişim |
@@ -70,14 +72,15 @@ Her klasörde: `Proje Hakkında.txt`, görseller, kullanılan teknolojiler ve va
 Tek sayfa, yukarıdan aşağıya:
 
 1. Hoş geldiniz başlığı ve kayan yazı
-2. Menü: Ana Sayfa, Projeler, Okul, Belgeler, Yetenekler, İletişim
+2. Menü: Ana Sayfa, Projeler, Deneyim, Okul, Belgeler, Yetenekler, İletişim
 3. Hakkımda
 4. Projeler: çerçeveli kartlar, "YENİ!" etiketleri
-5. Okul ve belgeler
-6. Yetenekler
-7. "Yapım aşamasında" köşesi: devam eden işler
-8. İletişim ve Hızlı CV
-9. Altbilgi: "En iyi 800x600 çözünürlükte görüntülenir" ve "PC sürümünü gör"
+5. Deneyim
+6. Okul ve belgeler
+7. Yetenekler
+8. "Yapım aşamasında" köşesi: devam eden işler
+9. İletişim ve Hızlı CV
+10. Altbilgi: "En iyi 800x600 çözünürlükte görüntülenir" ve "PC sürümünü gör"
 
 **Sayaç:** Uydurma ziyaretçi sayısı yazmaz. "Bu sayfaya 3. gelişin" der ve sayıyı ziyaretçinin kendi cihazında tutar.
 
@@ -93,9 +96,8 @@ Tek sayfa, yukarıdan aşağıya:
 | Optimi.gg | Freelance | Vue tabanlı platformun Next.js mimarisine taşınması | Next.js, React | optimi.gg |
 | Giresun Yumurta | Kurumsal site | Aile işletmesinin web vitrini | Mevcut içerikten alınacak | giresunyumurta.com |
 | Athletic Sport Center | Arayüz | Spor merkezi için mobil öncelikli site | Mevcut içerikten alınacak | athleticgiresun.netlify.app |
-| Dol-Sef | Ekip projesi | Giresun dolmuş takip sistemi; backend bende. Araç konumları şimdilik simülasyon | Teyit edilecek | Teyit edilecek |
+| Dol-Sef | Ekip projesi | Giresun dolmuş hatları, durakları ve sefer saatleri rehberi; backend bende. Araç konumları şimdilik simülasyon | Backend: Node.js, Express, TypeScript, PostgreSQL. Frontend: React, Vite, Leaflet, Three.js | giresun-dolmus-web.vercel.app |
 | Akıllı Günlük | Bitirme projesi | Serbest yazıyı görev, not ve etkinliğe çeviren yapay zekâ destekli planlayıcı | Next.js, Prisma, SQLite, Gemini API | Yok |
-| Süt Getir | Devam ediyor | Web sitesi ve ERP | Teyit edilecek | Yok |
 | vrkonut | Devam ediyor | Konutları 3D ve VR ile gezdirme | Teyit edilecek | Yok |
 
 **Geri Dönüşüm Kutusu:** Yapay İtiraf, BrandFrameAI, Zuzu Stories. Her birinde kısa ve esprili bir "neden burada" notu olur.
@@ -107,6 +109,17 @@ Tek sayfa, yukarıdan aşağıya:
 - FIRST LEGO League, takım kaptanlığı
 
 Her biri bir **bilgi kartı** olarak tasarlanır. Kartlar diploma, mühür veya imza taklidi içermez. Gerçek belge gelirse aynı pencerede açılır.
+
+### Deneyim
+
+| Yer | Rol | Dönem |
+|---|---|---|
+| Giresun Yumurta | Yazılım Geliştirici | Haziran 2025 – devam ediyor |
+| Optimi.gg | Freelance Front-end Developer | Ocak – Mart 2026 |
+| OMÜ Bilgi İşlem Daire Başkanlığı | Öğrenci çalışan | Ocak 2026 |
+| 2324.co Media | Stajyer: sosyal medya, fotoğraf-video, katalog ve pano tasarımı | Temmuz – Ağustos 2025 |
+
+Hızlı CV'de, PC'de Belgelerim klasöründe ve telefonda "Deneyim" bölümünde yer alır.
 
 ### Üretilecekler
 - Tüm Türkçe ve İngilizce metinler
@@ -177,7 +190,7 @@ Her aşama sonunda ekran görüntüsüyle birlikte bakılır. `main` dalına anc
 - [ ] Yazı kontrastı en az 4,5:1
 - [ ] Telefon görünümü masaüstü kodunu indirmiyor
 - [ ] Lighthouse mobil: performans ve erişilebilirlik en az 90
-- [ ] Bütün dış bağlantılar çalışıyor
+- [ ] Bütün dış bağlantılar, giriş yapılmamış bir tarayıcıda da açılıyor
 - [ ] Projelerin gömülme izni tek tek denendi
 
 ## 10. Açık konular
@@ -188,7 +201,5 @@ Hiçbiri 1. aşamayı engellemez; yanıt gelmezse varsayılan uygulanır.
 |---|---|
 | Messenger mesajı nasıl gitsin? | Ziyaretçinin e-posta uygulaması hazır mesajla açılır; doğrudan gönderim sonra eklenebilir |
 | Ziyaretçi defteri olsun mu? | İlk sürümde yok |
-| Dol-Sef bağlantısı konsun mu? | Bağlantısız gösterilir |
-| Süt Getir adının geçmesi uygun mu? | Onay gelene kadar yayına alınmaz |
 | Fotoğraf | Yerine çizim avatar |
 | Gerçek belge dosyaları | Bilgi kartları |
