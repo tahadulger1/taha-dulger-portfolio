@@ -1,17 +1,7 @@
-import Hero from '@/components/Hero';
-import Projects from '@/components/Projects';
-import Skills from '@/components/Skills';
-import About from '@/components/About';
-import Contact from '@/components/Contact';
+import {setRequestLocale} from 'next-intl/server';
+import RetroPage from '@/components/retro/RetroPage';
 
-export default function Home() {
-  return (
-    <>
-      <Hero />
-      <Projects />
-      <Skills />
-      <About />
-      <Contact />
-    </>
-  );
+export default function Home({params: {locale}}: {params: {locale: string}}) {
+  setRequestLocale(locale);
+  return <RetroPage />;
 }

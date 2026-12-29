@@ -1,90 +1,96 @@
 {
-  "Navigation": {
-    "hero": "Home",
+  "Meta": {
+    "title": "Taha Dülger | Welcome to My Web Page",
+    "cvTitle": "Taha Dülger | Résumé"
+  },
+  "Welcome": {
+    "line1": "Welcome to",
+    "line2": "My Web Page!!!",
+    "owner": "Taha Dülger’s personal web page",
+    "marquee": [
+      "Welcome to my page!",
+      "I’m open to new projects",
+      "Grab a tea and make yourself at home",
+      "Don’t leave without seeing the projects",
+      "This text scrolls because it can"
+    ],
+    "marqueeStop": "Stop the scrolling text",
+    "switchLanguage": "Türkçe sürüm"
+  },
+  "Nav": {
+    "label": "Page menu",
+    "home": "Home",
     "projects": "Projects",
+    "experience": "Experience",
+    "school": "School",
+    "documents": "Documents",
     "skills": "Skills",
-    "about": "About",
-    "contact": "Contact"
-  },
-  "Hero": {
-    "badge": "Open to new projects",
-    "title1": "I build fast, scalable products with React and Next.js.",
-    "description": "I bring frontend development, product thinking, and technical optimization together. My goal isn't just a beautiful interface, but building digital experiences that produce clear business results.",
-    "viewProjects": "View Projects",
-    "quickContact": "Quick Contact",
-    "summaryTitle": "30 Second Summary",
-    "summary1": "Who I am: Taha Dülger, frontend-focused developer",
-    "summary2": "What I do: Performance and product-impact driven web development",
-    "summary3": "How I work: Design + code + deploy in a single flow",
-    "summary4": "How I deliver: Measurable, maintainable, and scalable architecture",
-    "summary5": "Next step: Check out my projects and get in touch"
-  },
-  "Impact": {
-    "liveProjects": "Live Projects",
-    "mainStack": "Main Development Stack",
-    "endToEnd": "Design + Development + Deploy"
-  },
-  "Projects": {
-    "title": "Featured Projects",
-    "subtitle": "Each project card is designed with a focus on problem, approach, and result.",
-    "items": {
-      "optimi": {
-        "title": "Optimi.gg",
-        "tag": "Infrastructure Modernization",
-        "result": "Transition from hard-to-maintain Vue architecture to a more sustainable Next.js setup.",
-        "description": "A transformation process that increased code readability, improved performance, and accelerated new feature development."
-      },
-      "giresun": {
-        "title": "Giresun Yumurta",
-        "tag": "Corporate Web Platform",
-        "result": "A corporate showcase focused on business goals and supporting the sales process.",
-        "description": "A fast, reliable, and sustainable project delivery managed single-handedly from information architecture to server setup."
-      },
-      "giresunErp": {
-        "title": "Giresun Yumurta ERP",
-        "tag": "ERP Platform",
-        "result": "An ERP interface combining accounting and sales tracking in a single panel.",
-        "description": "A 100% digital, cloud backup integrated, and multi-device supported ERP infrastructure for Giresun Yumurta; centralizing accounting, sales, and operations.",
-        "visualNote": "*Image is representative."
-      },
-      "athletic": {
-        "title": "Athletic Sport Center",
-        "tag": "User Interface",
-        "result": "Clearer service presentation with a mobile-first experience.",
-        "description": "A modern interface prepared for a sports center; fast navigation, strong visual hierarchy, and conversion-focused content structure."
-      }
-    }
-  },
-  "Skills": {
-    "title": "Technical Skills",
-    "subtitle": "Tools and technical areas I actively use in the product development process.",
-    "groups": {
-      "frontend": "Frontend",
-      "uiux": "UI/UX",
-      "ai": "AI & Automation",
-      "backend": "Backend & Ops"
-    },
-    "items": {
-      "frontend": ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
-      "uiux": ["Figma", "Responsive Design", "Component Systems", "Corporate Identity"],
-      "ai": ["Prompt Engineering", "No-code/Low-code", "Workflow Automation"],
-      "backend": ["Python (Analysis)", "VPS", "Nginx", "Linux", "Git/GitHub"]
-    }
+    "contact": "Contact",
+    "cv": "Quick CV",
+    "top": "Back to top"
   },
   "About": {
-    "approachTitle": "My Working Approach",
-    "approachDesc": "I clarify the problem first, then produce a solution with minimum complexity. I evaluate code quality, performance, and maintainability decisions together.",
-    "title": "About Me",
-    "p1": "I started my software journey with frontend; over time, I developed a more holistic production approach by including data analysis, automation, and deployment in the process.",
-    "p2": "I specifically work on transitioning to modern web architectures, simplifying legacy codebases, and increasing product performance. My goal is to build systems that are not just functional, but easy to maintain and ready to scale."
+    "title": "About me",
+    "avatarAlt": "Drawing of an egg with glasses sitting at a computer",
+    "avatarNote": "Artist’s impression. The real me has less shell.",
+    "approachTitle": "How do I work?",
+    "job": "Does what",
+    "place": "Where",
+    "status": "Status",
+    "statusValue": "Open to new projects"
+  },
+  "Projects": {
+    "title": "My projects",
+    "intro": "The finished ones live here. Tap a picture to visit the site.",
+    "new": "NEW!",
+    "visit": "Open the site",
+    "visitLabel": "Open the site: {name} (new tab)",
+    "tech": "Made with",
+    "drawing": "Illustration"
+  },
+  "Experience": {
+    "title": "Experience"
+  },
+  "School": {
+    "title": "School",
+    "grade": "Grade average"
+  },
+  "Documents": {
+    "title": "Documents",
+    "intro": "These are info cards, not the certificates themselves."
+  },
+  "Skills": {
+    "title": "Skills",
+    "intro": "No percentage bars. I don’t know what “87% React” means either."
+  },
+  "Construction": {
+    "title": "Under construction",
+    "intro": "Put your hard hat on, we’re still working here."
   },
   "Contact": {
-    "title": "Let's build a project together",
-    "subtitle": "You can reach out for new product development, accelerating an existing project, or technical modernization needs.",
-    "email": "Send Email",
-    "linkedin": "Connect on LinkedIn"
+    "title": "Contact",
+    "intro": "A project, a job or just a hello: I answer them all.",
+    "mail": "Send me an e-mail",
+    "mailSubject": "Hello from your web page",
+    "cvTitle": "In a hurry?",
+    "cvText": "The serious, one-page version of all this.",
+    "cvLink": "Open the Quick CV"
   },
   "Footer": {
-    "copyright": "Taha Dülger"
+    "counter": "This is your visit no. {count}",
+    "counterNote": "The number is kept only on your device.",
+    "resolution": "Best viewed at 800x600.",
+    "resolutionNote": "Just kidding. It works on every screen.",
+    "updated": "Last updated: {date}"
+  },
+  "Cv": {
+    "back": "Back to the web page",
+    "print": "Print or save as PDF",
+    "experience": "Experience",
+    "projects": "Projects",
+    "education": "Education",
+    "programs": "Programmes",
+    "skills": "Skills",
+    "grade": "Grade average {grade}"
   }
 }

@@ -2,8 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Verdana'sı olmayan cihazlar (çoğu Android telefon) için yedek.
+ * DejaVu Sans'ın alt kümesi; Verdana varsa hiç indirilmez.
+ */
+@font-face {
+  font-family: 'Retro Sans';
+  src: url('./fonts/retro-sans-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Retro Sans';
+  src: url('./fonts/retro-sans-bold.woff2') format('woff2');
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+:root {
+  --font-retro: Verdana, 'Retro Sans', Tahoma, sans-serif;
+  --cream: #fffbea;
+  --ink: #1b1b2a;
+  --navy: #000080;
+  --link: #0000c8;
+  --visited: #5b2a86;
+  --red: #c40000;
+  --yellow: #ffd400;
+}
+
 @layer base {
   html {
-    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@page {
+  size: A4;
+  margin: 11mm 14mm;
 }

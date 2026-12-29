@@ -1,51 +1,47 @@
+import type {Metadata, Viewport} from 'next';
 import {NextIntlClientProvider} from 'next-intl';
-import {getMessages, getTranslations} from 'next-intl/server';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
+import {profile, type Locale} from '@/content';
+import {routing} from '@/i18n/routing';
 import '../globals.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 
-export async function generateMetadata({params: {locale}}: {params: {locale: string}}) {
-  const t = await getTranslations({locale, namespace: 'Hero'});
-  
+type Props = {children: React.ReactNode; params: {locale: string}};
+
+const isLocale = (value: string): value is Locale => (routing.locales as readonly string[]).includes(value);
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({locale}));
+}
+
+export const viewport: Viewport = {themeColor: '#4fa8f5'};
+
+export async function generateMetadata({params: {locale}}: Omit<Props, 'children'>): Promise<Metadata> {
+  if (!isLocale(locale)) return {};
+  const t = await getTranslations({locale, namespace: 'Meta'});
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
   return {
-    title: `Taha Dülger | ${t('title1')}`,
-    description: t('description'),
+    metadataBase: new URL(host ? `https://${host}` : 'http://localhost:3000'),
+    title: t('title'),
+    description: profile.summary[locale],
     alternates: {
-      languages: {
-        'en': '/en',
-        'tr': '/tr',
-      },
-    },
+      canonical: locale === routing.defaultLocale ? '/' : `/${locale}`,
+      languages: {tr: '/', en: '/en'}
+    }
   };
 }
 
-export default async function LocaleLayout({
-  children,
-  params: {locale}
-}: {
-  children: React.ReactNode;
-  params: {locale: string};
-}) {
-  const locales = ['en', 'tr'];
-  // Validate that the incoming `locale` parameter is valid
-  if (!locales.includes(locale)) {
-    notFound();
-  }
-
-  // Providing all messages to the client
-  // side is the easiest way to get started
-  const messages = await getMessages();
+export default function LocaleLayout({children, params: {locale}}: Props) {
+  if (!isLocale(locale)) notFound();
+  setRequestLocale(locale);
 
   return (
     <html lang={locale}>
-      <body className="min-h-screen bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white">
-        <NextIntlClientProvider messages={messages}>
-          <Header />
-          <main className="px-4 pb-14 pt-28 sm:px-6 sm:pt-32">
-            {children}
-          </main>
-          <Footer />
+      <body>
+        {/* Metinler sunucuda çizilir; tarayıcıya yalnızca dil bilgisi gider. */}
+        <NextIntlClientProvider locale={locale} messages={null}>
+          {children}
         </NextIntlClientProvider>
       </body>
     </html>
