@@ -1,4 +1,4 @@
-import type {Localized} from './types';
+import type {Locale, Localized} from './types';
 
 export const profile = {
   name: 'Taha Dülger',
@@ -36,3 +36,6 @@ export const profile = {
 };
 
 export const lastUpdated: Localized = {tr: 'Aralık 2026', en: 'December 2026'};
+
+/** `npm run assets` ile /cv sayfasından üretilir. */
+export const cvFile = (locale: Locale) => `/files/Taha-Dulger-CV-${locale.toUpperCase()}.pdf`;

@@ -14,10 +14,12 @@ import {
 } from 'react';
 import {profile, type Locale} from '@/content';
 import {changeMode} from '@/lib/mode';
+import {storage} from '@/lib/storage';
 import {DesktopContext, useDesktop, type DesktopApi} from './context';
 import {Icon} from './icons';
 import {vanish} from './motion';
 import {apps, desktopApps, type AppId} from './registry';
+import {play} from './sound';
 import Taskbar from './Taskbar';
 import {useMenu} from './useMenu';
 import {useOpen} from './useOpen';
@@ -29,23 +31,6 @@ import s from './desktop.module.css';
 const WALLPAPER_KEY = 'masa7:wallpaper';
 const HINT_KEY = 'masa7:hint-seen';
 const TASKBAR_HEIGHT = 42;
-
-const store = {
-  get(key: string) {
-    try {
-      return localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  },
-  set(key: string, value: string) {
-    try {
-      localStorage.setItem(key, value);
-    } catch {
-      // Depolama engelli: tercih yalnızca bu ziyaret için geçerli.
-    }
-  }
-};
 
 export default function DesktopRoot({locale, messages}: {locale: Locale; messages: Record<string, unknown>}) {
   return (
@@ -66,7 +51,7 @@ function Desktop() {
   const [refreshes, setRefreshes] = useState(0);
   const [hint, setHint] = useState(false);
   const [wallpaper, setWallpaperState] = useState<WallpaperId>(
-    () => wallpapers.find((id) => id === store.get(WALLPAPER_KEY)) ?? 'day'
+    () => wallpapers.find((id) => id === storage.get(WALLPAPER_KEY)) ?? 'day'
   );
 
   const active = activeWindow(state);
@@ -83,6 +68,7 @@ function Desktop() {
   }, [setPath]);
 
   const closeApp = useCallback((id: AppId) => {
+    play('close');
     vanish(document.getElementById(`win-${id}`), () => {
       dispatch({type: 'close', id});
       setPaths(({[id]: _closed, ...others}) => others);
@@ -98,7 +84,7 @@ function Desktop() {
       wallpaper,
       setWallpaper: (id) => {
         setWallpaperState(id);
-        store.set(WALLPAPER_KEY, id);
+        storage.set(WALLPAPER_KEY, id);
       }
     }),
     [openApp, paths, setPath, wallpaper]
@@ -117,17 +103,17 @@ function Desktop() {
   }, []);
 
   useEffect(() => {
-    if (store.get(HINT_KEY) || window.matchMedia('(pointer: coarse)').matches) return;
+    if (storage.get(HINT_KEY) || window.matchMedia('(pointer: coarse)').matches) return;
     const timer = window.setTimeout(() => {
       // Bu arada bir simge açıldıysa ipucuna gerek kalmadı.
-      if (!store.get(HINT_KEY)) setHint(true);
+      if (!storage.get(HINT_KEY)) setHint(true);
     }, 1500);
     return () => window.clearTimeout(timer);
   }, []);
 
   const dismissHint = useCallback(() => {
     setHint(false);
-    store.set(HINT_KEY, '1');
+    storage.set(HINT_KEY, '1');
   }, []);
 
   // Odak hep öndeki pencerede; pencere kalmadıysa onu açan simgede.

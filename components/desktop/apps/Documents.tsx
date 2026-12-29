@@ -1,4 +1,4 @@
-import {education, experience} from '@/content';
+import {cvFile, education, experience} from '@/content';
 import {useDesktop, usePath} from '../context';
 import {useLocale, useText} from '../text';
 import {Explorer, Files, Places, SideBox} from './Explorer';
@@ -45,7 +45,8 @@ export default function Documents() {
           label={names('documents')}
           items={[
             ...folders.map((id) => ({id, label: t(id), onOpen: () => go(id)})),
-            {id: 'cv', label: names('cv'), icon: 'cv', href: locale === 'tr' ? '/cv' : '/en/cv'}
+            {id: 'cv', label: names('cv'), icon: 'cv', href: locale === 'tr' ? '/cv' : '/en/cv'},
+            {id: 'pdf', label: t('pdf'), icon: 'readme', href: cvFile(locale)}
           ]}
         />
       )}

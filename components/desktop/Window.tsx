@@ -4,6 +4,7 @@ import {useWindowTitle} from './context';
 import {Icon} from './icons';
 import {flyFromButton, flyToButton, resizeFrom} from './motion';
 import {apps, type AppId} from './registry';
+import {play} from './sound';
 import {clampPosition, MIN_SIZE, type Area, type Rect, type Win, type WindowsAction} from './windows';
 import s from './desktop.module.css';
 
@@ -49,6 +50,7 @@ function Window({win, active, z, area, dispatch, onClose}: Props) {
     const el = ref.current;
     if (!el || wasMinimized.current === minimized) return;
     wasMinimized.current = minimized;
+    play(minimized ? 'minimize' : 'open');
     const button = document.getElementById(`task-${id}`);
     if (minimized) flyToButton(el, button);
     else flyFromButton(el, button);

@@ -28,7 +28,9 @@
     "label": "Taskbar",
     "start": "Start",
     "windows": "Open windows",
-    "language": "Türkçe sürüm"
+    "language": "Türkçe sürüm",
+    "soundOn": "Turn sounds on",
+    "soundOff": "Turn sounds off"
   },
   "Start": {
     "label": "Start menu",
@@ -86,7 +88,8 @@
     "drawing": "Illustration",
     "site": "Open the site",
     "openTab": "Open in a new tab",
-    "openTabLabel": "Open {name} in a new tab"
+    "openTabLabel": "Open {name} in a new tab",
+    "demo": "Demo data"
   },
   "Pictures": {
     "intro": "Screenshots and a few illustrations. No holiday photos.",
@@ -104,7 +107,8 @@
     "school": "School",
     "program": "Programmes",
     "cardNote": "These are information cards, not the documents themselves.",
-    "grade": "Grade average"
+    "grade": "Grade average",
+    "pdf": "CV.pdf"
   },
   "Computer": {
     "system": "System properties",

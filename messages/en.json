@@ -54,7 +54,8 @@
     "visit": "Open the site",
     "visitLabel": "Open the site: {name} (new tab)",
     "tech": "Made with",
-    "drawing": "Illustration"
+    "drawing": "Illustration",
+    "demo": "Demo data"
   },
   "Experience": {
     "title": "Experience"
@@ -94,12 +95,13 @@
   },
   "Cv": {
     "back": "Back to the web page",
-    "print": "Print or save as PDF",
+    "print": "Print",
     "experience": "Experience",
     "projects": "Projects",
     "education": "Education",
     "programs": "Programmes",
     "skills": "Skills",
-    "grade": "Grade average {grade}"
+    "grade": "Grade average {grade}",
+    "download": "Download PDF"
   }
 }

@@ -39,47 +39,6 @@ export function Avatar({className, title}: ArtProps) {
   );
 }
 
-function ErpCover() {
-  const bars = [34, 52, 44, 70, 61, 88, 76];
-  return (
-    <>
-      <rect width="480" height="300" fill="#ffd873" />
-      <path d="M0 0h480L0 300Z" fill="#ffe39a" />
-      <g stroke="#6b3a00" strokeWidth="4" strokeLinejoin="round">
-        <rect x="44" y="40" width="300" height="214" fill="#fff" />
-        <rect x="44" y="40" width="300" height="34" fill="#d9481c" />
-      </g>
-      <g fill="#fff">
-        <rect x="58" y="51" width="70" height="12" />
-        <rect x="286" y="51" width="12" height="12" opacity=".7" />
-        <rect x="306" y="51" width="12" height="12" opacity=".7" />
-      </g>
-      <g fill="#fff4d6" stroke="#d8b36a" strokeWidth="2">
-        <rect x="60" y="88" width="82" height="42" />
-        <rect x="153" y="88" width="82" height="42" />
-        <rect x="246" y="88" width="82" height="42" />
-      </g>
-      <g fill="#a8794a">
-        <rect x="69" y="97" width="40" height="6" />
-        <rect x="162" y="97" width="32" height="6" />
-        <rect x="255" y="97" width="46" height="6" />
-      </g>
-      <rect x="69" y="110" width="58" height="11" fill="#c40000" />
-      <rect x="162" y="110" width="44" height="11" fill="#1c5fd1" />
-      <rect x="255" y="110" width="52" height="11" fill="#2f8a1c" />
-      {bars.map((h, i) => (
-        <rect key={i} x={66 + i * 38} y={240 - h} width="24" height={h} fill={i === 5 ? '#d9481c' : '#ffb400'} stroke="#6b3a00" strokeWidth="2" />
-      ))}
-      <path d="M58 240h272" stroke="#6b3a00" strokeWidth="3" />
-      {/* viyol ve yumurtalar */}
-      {[0, 1, 2].map((i) => (
-        <path key={i} d="M0 0c14 0 24 24 24 40s-10 25-24 25-24-9-24-25S-14 0 0 0Z" transform={`translate(${330 + i * 48} ${i === 1 ? 172 : 180})`} fill={i === 1 ? '#fff' : '#f6c995'} stroke="#6b3a00" strokeWidth="4" />
-      ))}
-      <path d="M296 222q17 20 34 0 14 20 48 0 14 20 48 0 14 20 32 0l-10 48H306Z" fill="#b98a55" stroke="#6b3a00" strokeWidth="4" strokeLinejoin="round" />
-    </>
-  );
-}
-
 function PlannerCover() {
   return (
     <>
@@ -154,7 +113,7 @@ function VrCover() {
   );
 }
 
-const covers: Record<CoverId, () => React.ReactElement> = {erp: ErpCover, planner: PlannerCover, vr: VrCover};
+const covers: Record<CoverId, () => React.ReactElement> = {planner: PlannerCover, vr: VrCover};
 
 export function Cover({id, className, title}: ArtProps & {id: CoverId}) {
   const Art = covers[id];

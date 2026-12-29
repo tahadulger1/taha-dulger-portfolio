@@ -17,7 +17,7 @@ type AppDefinition = {icon: IconId; size: {w: number; h: number}; Content: Compo
 /** Her programın adı `messages/desktop/*.json` içindeki Apps altında durur. */
 export const apps = {
   readme: {icon: 'readme', size: {w: 640, h: 650}, Content: ReadMe},
-  projects: {icon: 'projects', size: {w: 760, h: 520}, Content: Projects},
+  projects: {icon: 'projects', size: {w: 760, h: 570}, Content: Projects},
   pictures: {icon: 'pictures', size: {w: 760, h: 580}, Content: Pictures},
   documents: {icon: 'documents', size: {w: 760, h: 540}, Content: Documents},
   computer: {icon: 'computer', size: {w: 640, h: 620}, Content: Computer},

@@ -149,7 +149,6 @@
   border: 1px solid transparent;
   border-radius: 4px;
   text-align: center;
-  cursor: default;
   user-select: none;
 }
 .file:hover {
@@ -168,6 +167,22 @@
   background: #fff;
 }
 .thumb > * {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fileIcon {
+  position: relative;
+}
+.folderArt {
+  position: absolute;
+  top: 33px;
+  left: 50%;
+  width: 46px;
+  border: 1px solid #7a4a00;
+  transform: translateX(-50%);
+}
+.folderArt > * {
   display: block;
   width: 100%;
   height: auto;

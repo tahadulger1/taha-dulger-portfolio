@@ -3,7 +3,7 @@ export type Locale = 'tr' | 'en';
 /** Aynı metnin iki dildeki hâli. */
 export type Localized<T = string> = Record<Locale, T>;
 
-export type CoverId = 'erp' | 'planner' | 'vr';
+export type CoverId = 'planner' | 'vr';
 
 export type Project = {
   id: string;
@@ -22,8 +22,8 @@ export type Project = {
    * açılmaya izin vermeyen siteler için; yoksa `url` canlı açılır.
    */
   pageShot?: {src: string; width: number; height: number};
-  /** Ekran görüntüsü varsa `image`, yoksa temsilî çizim için `cover`. */
-  image?: {src: string; alt: Localized};
+  /** Ekran görüntüsü varsa `image` (`demo`: içindeki veri uydurma), yoksa temsilî çizim için `cover`. */
+  image?: {src: string; alt: Localized; demo?: boolean};
   cover?: CoverId;
   isNew?: boolean;
   status: 'done' | 'inProgress';

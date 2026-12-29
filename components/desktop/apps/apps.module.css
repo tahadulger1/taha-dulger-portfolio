@@ -90,6 +90,9 @@
 .soon svg {
   flex: none;
 }
+.soon .hen {
+  width: 130px;
+}
 .soon h3 {
   margin-bottom: 4px;
   font-size: 18px;

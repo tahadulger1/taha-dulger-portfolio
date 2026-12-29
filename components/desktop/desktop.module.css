@@ -1,4 +1,7 @@
 .desktop {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2v19l5-4.500 3.500 8 4-1.700-3.500-7.800h7Z' fill='%23fffef2' stroke='%2300104a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, default;
+  --hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M10 16V4.500a2.500 2.500 0 0 1 5 0V12l8.500 2q2.500.700 2 3.500l-1.500 7q-.600 3-3.500 3h-6q-2 0-3.300-1.600L4.500 19q-1.300-1.800.200-3t3.300.200Z' fill='%23ffd84d' stroke='%2300104a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M15 12v5M19 13v4' stroke='%2300104a' stroke-width='1.600' stroke-linecap='round'/%3E%3C/svg%3E") 12 3, pointer;
+  cursor: var(--arrow);
   position: absolute;
   inset: 0;
   display: flex;
@@ -7,6 +10,15 @@
   font-size: 14px;
   line-height: 1.5;
   user-select: none;
+}
+.desktop :is(a, button, label, [type='radio']) {
+  cursor: var(--hand);
+}
+.desktop button:disabled {
+  cursor: var(--arrow);
+}
+.desktop textarea {
+  cursor: text;
 }
 .surface {
   position: relative;
@@ -49,7 +61,6 @@
   width: 112px;
   padding: 5px 2px;
   text-align: center;
-  cursor: default;
   -webkit-user-drag: none;
 }
 .icon span {
@@ -72,7 +83,6 @@
   position: absolute;
   top: 0;
   right: 0;
-  cursor: pointer;
 }
 .cvIcon span {
   background: #ffd400;
@@ -304,7 +314,8 @@
   background: linear-gradient(#5fa6ee, #1f6fb8 10%, #1b65aa);
   border-left: 1px solid #0f3f78;
 }
-.tray a {
+.tray a,
+.tray button {
   display: grid;
   place-items: center;
   min-width: 30px;
@@ -314,7 +325,15 @@
   font-size: 13px;
   font-weight: 700;
 }
-.tray a:hover {
+.tray button svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.tray a:hover,
+.tray button:hover {
   background: #0f3f78;
 }
 .clock {

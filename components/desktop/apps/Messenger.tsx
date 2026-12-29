@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {profile} from '@/content';
 import {Avatar} from '@/components/retro/art';
 import {shake} from '../motion';
+import {play} from '../sound';
 import {useText} from '../text';
 import s from './programs.module.css';
 
@@ -37,6 +38,12 @@ export default function Messenger() {
         () => say('copyFailed')
       );
 
+  const nudge = () => {
+    play('nudge');
+    shake(document.getElementById('win-messenger'));
+    say('nudged');
+  };
+
   const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(t(`topic.${topic}.subject`))}&body=${encodeURIComponent(text)}`;
 
   return (
@@ -47,7 +54,7 @@ export default function Messenger() {
           <b>{profile.name}</b>
           <span>{t('status')}</span>
         </p>
-        <button type="button" className={s.plain} onClick={() => (shake(document.getElementById('win-messenger')), say('nudged'))}>
+        <button type="button" className={s.plain} onClick={nudge}>
           {t('nudge')}
         </button>
       </div>
@@ -83,7 +90,14 @@ export default function Messenger() {
           placeholder={t(`topic.${topic}.text`)}
           onChange={(event) => setText(event.target.value)}
         />
-        <a href={mailto} className={s.send} onClick={() => say('sent')}>
+        <a
+          href={mailto}
+          className={s.send}
+          onClick={() => {
+            play('message');
+            say('sent');
+          }}
+        >
           {t('send')}
         </a>
       </div>

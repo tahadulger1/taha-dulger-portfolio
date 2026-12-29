@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {ideas} from '@/content';
 import {Icon} from '../icons';
+import {play} from '../sound';
 import {useLocale, useText} from '../text';
 import button from './apps.module.css';
 import s from './programs.module.css';
@@ -30,7 +31,10 @@ export default function Recycle() {
         ))}
       </ul>
       <div className={s.empty}>
-        <button type="button" className={button.button} onClick={() => setTried(true)}>
+        <button type="button" className={button.button} onClick={() => {
+            play('error');
+            setTried(true);
+          }}>
           {t('empty')}
         </button>
         <p role="status">{tried && t('emptied')}</p>

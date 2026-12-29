@@ -21,7 +21,14 @@ export const projects: Project[] = [
       tr: 'Kapalı sistem. Yumurtaların da özel hayatı var.',
       en: 'Private system. Eggs deserve privacy too.'
     },
-    cover: 'erp',
+    image: {
+      src: '/images/giresun-yumurta-erp-demo.webp',
+      alt: {
+        tr: 'ERP genel bakış ekranı: satış, tahsilat, alacak ve stok kutuları. Bütün veriler uydurma.',
+        en: 'ERP overview screen with sales, payments, receivables and stock panels. All data is made up.'
+      },
+      demo: true
+    },
     status: 'done'
   },
   {

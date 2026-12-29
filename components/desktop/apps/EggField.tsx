@@ -1,4 +1,4 @@
-import {Icon} from '../icons';
+import Hen from '../Hen';
 import {useText} from '../text';
 import s from './apps.module.css';
 
@@ -7,7 +7,7 @@ export default function EggField() {
   const t = useText('Soon');
   return (
     <div className={s.soon}>
-      <Icon id="eggfield" size={72} />
+      <Hen className={s.hen} />
       <div>
         <h3>{t('title')}</h3>
         <p>{t('text')}</p>

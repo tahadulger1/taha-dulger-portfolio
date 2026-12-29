@@ -1,3 +1,5 @@
+import {storage} from './storage';
+
 /**
  * Sitenin iki görünümü var: `web` (telefon, arama motorları) ve `pc` (masaüstü).
  * Sunucu her zaman `web` üretir; tarayıcıda hangisinin gösterileceğine burası karar verir.
@@ -9,34 +11,18 @@ export const BOOT_KEY = 'masa7:booted';
 const EVENT = 'masa7:mode-change';
 const PC_QUERY = '(min-width: 1024px) and (pointer: fine)';
 
-function read(key: string) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function write(key: string, value: string) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // Depolama engelli: seçim yalnızca bu sayfa için geçerli olur.
-  }
-}
-
 export function detectMode(): Mode {
-  const saved = read(MODE_KEY);
+  const saved = storage.get(MODE_KEY);
   if (saved === 'web' || saved === 'pc') return saved;
   return window.matchMedia(PC_QUERY).matches ? 'pc' : 'web';
 }
 
-export const hasBooted = () => read(BOOT_KEY) === '1';
-export const markBooted = () => write(BOOT_KEY, '1');
+export const hasBooted = () => storage.get(BOOT_KEY) === '1';
+export const markBooted = () => storage.set(BOOT_KEY, '1');
 
 /** Görünümü değiştirir. `remember` kapalıysa seçim sonraki ziyarete taşınmaz. */
 export function changeMode(mode: Mode, {remember = true}: {remember?: boolean} = {}) {
-  if (remember) write(MODE_KEY, mode);
+  if (remember) storage.set(MODE_KEY, mode);
   window.dispatchEvent(new CustomEvent<Mode>(EVENT, {detail: mode}));
 }
 

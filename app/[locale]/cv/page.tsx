@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {useTranslations} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
-import {education, experience, profile, projects, skills, type Locale} from '@/content';
+import {cvFile, education, experience, profile, projects, skills, type Locale} from '@/content';
 import {Link, routing} from '@/i18n/routing';
 import PrintButton from './PrintButton';
 
@@ -33,7 +33,7 @@ export default function CvPage({params: {locale}}: Props) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#eef3f8] sm:pb-10 print:pb-0 font-[family-name:var(--font-retro)] text-[15px] leading-relaxed text-[#1b1b2a] print:min-h-0 print:bg-white print:text-[8pt] print:leading-[1.36]">
+    <div className="min-h-screen bg-[#eef3f8] sm:pb-10 print:pb-0 font-[family-name:var(--font-retro)] text-[15px] leading-relaxed text-[#1b1b2a] print:min-h-0 print:bg-white print:text-[8.5pt] print:leading-[1.36]">
       <nav className="mx-auto flex max-w-[820px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 print:hidden">
         <Link href="/" className="py-2.5 text-[#0000c8] underline">
           {t('back')}
@@ -43,8 +43,15 @@ export default function CvPage({params: {locale}}: Props) {
         </Link>
         <PrintButton
           label={t('print')}
-          className="min-h-11 bg-[#000080] px-4 font-bold text-white hover:bg-[#1a1aa0] sm:ml-auto"
+          className="py-2.5 text-[#0000c8] underline sm:ml-auto"
         />
+        <a
+          href={cvFile(locale)}
+          download
+          className="inline-flex min-h-11 items-center bg-[#000080] px-4 font-bold text-white hover:bg-[#1a1aa0]"
+        >
+          {t('download')}
+        </a>
       </nav>
 
       <main className="mx-auto max-w-[820px] border-t-8 border-[#000080] bg-white px-5 py-8 sm:px-12 sm:py-10 print:max-w-none print:border-0 print:p-0">

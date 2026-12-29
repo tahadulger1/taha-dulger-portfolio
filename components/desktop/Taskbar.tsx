@@ -6,6 +6,7 @@ import {Avatar} from '../retro/art';
 import {useDesktop, useWindowTitle} from './context';
 import {Icon} from './icons';
 import {apps, type AppId} from './registry';
+import {setSoundOn, soundOn} from './sound';
 import {useMenu} from './useMenu';
 import type {Win, WindowsAction} from './windows';
 import s from './desktop.module.css';
@@ -23,6 +24,29 @@ function Clock() {
     <time className={s.clock} title={now.toLocaleDateString(locale, {dateStyle: 'full'})}>
       {now.toLocaleTimeString(locale, {hour: '2-digit', minute: '2-digit', hour12: false})}
     </time>
+  );
+}
+
+function SoundToggle() {
+  const t = useText('Taskbar');
+  const [on, setOn] = useState(soundOn);
+  const label = t(on ? 'soundOff' : 'soundOn');
+
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={() => {
+        setSoundOn(!on);
+        setOn(!on);
+      }}
+    >
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M2 7.500h3.500L10 3.500v13l-4.500-4H2Z" fill="currentColor" />
+        {on ? <path d="M12.500 7q2 3 0 6M15 4.500q4 5.500 0 11" /> : <path d="m13 7.500 5 5M18 7.500l-5 5" />}
+      </svg>
+    </button>
   );
 }
 
@@ -139,6 +163,7 @@ export default function Taskbar({
         ))}
       </ul>
       <div className={s.tray}>
+        <SoundToggle />
         <Link href="/" locale={other} hrefLang={other} aria-label={`${locale.toUpperCase()}, ${t('language')}`} title={t('language')}>
           {locale.toUpperCase()}
         </Link>

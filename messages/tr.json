@@ -54,7 +54,8 @@
     "visit": "Siteyi aç",
     "visitLabel": "Siteyi aç: {name} (yeni sekme)",
     "tech": "Kullanılanlar",
-    "drawing": "Temsilî çizim"
+    "drawing": "Temsilî çizim",
+    "demo": "Demo veri"
   },
   "Experience": {
     "title": "Deneyim"
@@ -94,12 +95,13 @@
   },
   "Cv": {
     "back": "Web sayfasına dön",
-    "print": "Yazdır veya PDF kaydet",
+    "print": "Yazdır",
     "experience": "Deneyim",
     "projects": "Projeler",
     "education": "Eğitim",
     "programs": "Programlar",
     "skills": "Yetenekler",
-    "grade": "Not ortalaması {grade}"
+    "grade": "Not ortalaması {grade}",
+    "download": "PDF indir"
   }
 }

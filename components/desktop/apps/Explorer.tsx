@@ -97,6 +97,8 @@ export type FileItem = {
   badge?: string;
   icon?: IconId;
   thumb?: ReactNode;
+  /** Simgenin üstüne konan küçük resim. */
+  art?: ReactNode;
 } & ({onOpen: () => void; href?: undefined} | {href: string; onOpen?: undefined});
 
 export function Files({items, label}: {items: FileItem[]; label: string}) {
@@ -106,7 +108,10 @@ export function Files({items, label}: {items: FileItem[]; label: string}) {
       {items.map((item) => {
         const inside = (
           <>
-            <span className={item.thumb ? s.thumb : s.fileIcon}>{item.thumb ?? <Icon id={item.icon ?? 'folder'} />}</span>
+            <span className={item.thumb ? s.thumb : s.fileIcon}>
+              {item.thumb ?? <Icon id={item.icon ?? 'folder'} size={item.art ? 76 : 48} />}
+              {item.art}
+            </span>
             <span className={s.fileName}>{item.label}</span>
             {item.note && <span className={s.fileNote}>{item.note}</span>}
             {item.badge && <span className={s.badge}>{item.badge}</span>}

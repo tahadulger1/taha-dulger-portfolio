@@ -28,7 +28,9 @@
     "label": "Görev çubuğu",
     "start": "Başlat",
     "windows": "Açık pencereler",
-    "language": "English version"
+    "language": "English version",
+    "soundOn": "Sesleri aç",
+    "soundOff": "Sesleri kapat"
   },
   "Start": {
     "label": "Başlat menüsü",
@@ -86,7 +88,8 @@
     "drawing": "Temsilî çizim",
     "site": "Siteyi aç",
     "openTab": "Yeni sekmede aç",
-    "openTabLabel": "{name} sitesini yeni sekmede aç"
+    "openTabLabel": "{name} sitesini yeni sekmede aç",
+    "demo": "Demo veri"
   },
   "Pictures": {
     "intro": "Ekran görüntüleri ve birkaç temsilî çizim. Tatil fotoğrafı yok.",
@@ -104,7 +107,8 @@
     "school": "Okul",
     "program": "Programlar",
     "cardNote": "Bunlar bilgi kartıdır, belgenin kendisi değildir.",
-    "grade": "Not ortalaması"
+    "grade": "Not ortalaması",
+    "pdf": "CV.pdf"
   },
   "Computer": {
     "system": "Sistem özellikleri",

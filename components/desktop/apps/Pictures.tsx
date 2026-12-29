@@ -39,7 +39,7 @@ export default function Pictures() {
         items={projects.map((p) => ({
           id: p.id,
           label: p.name[locale],
-          note: p.image ? undefined : project('drawing'),
+          note: p.image?.demo ? project('demo') : p.image ? undefined : project('drawing'),
           thumb: <ProjectPicture project={p} thumb />,
           onOpen: () => go(p.id)
         }))}
@@ -92,6 +92,7 @@ function Viewer({at, go}: {at: number; go: (path: string) => void}) {
         <figcaption aria-live={playing ? 'off' : 'polite'}>
           <b>{project.name[locale]}</b>
           {!project.image && <span>{labels('drawing')}</span>}
+          {project.image?.demo && <span>{labels('demo')}</span>}
           <span>{t('position', {at: String(at + 1), total: String(projects.length)})}</span>
         </figcaption>
       </figure>

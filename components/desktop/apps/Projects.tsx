@@ -47,6 +47,11 @@ export default function Projects() {
             label: p.name[locale],
             note: p.status === 'inProgress' ? t('inProgress') : p.kind[locale],
             badge: p.isNew ? t('new') : undefined,
+            art: (
+              <span className={s.folderArt}>
+                <ProjectPicture project={p} thumb />
+              </span>
+            ),
             onOpen: () => go(p.id)
           }))}
         />
@@ -85,6 +90,7 @@ function ProjectFiles({project}: {project: Project}) {
     {
       id: 'picture',
       label: project.image ? t('picture') : t('drawing'),
+      note: project.image?.demo ? t('demo') : undefined,
       thumb: <ProjectPicture project={project} thumb />,
       onOpen: () => openApp('pictures', project.id)
     }

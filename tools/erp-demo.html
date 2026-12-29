@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<!--
+  Giresun Yumurta ERP ekranının tanıtım kopyası. Bütün adlar ve tutarlar uydurmadır;
+  gerçek sistemden hiçbir veri alınmamıştır. Görseli üretmek için: npm run assets
+-->
+<meta charset="utf-8" />
+<title>ERP demo ekranı</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 1000px; height: 625px; overflow: hidden; background: #fcfcfd; color: #14141f; font: 13px/1.4 'DejaVu Sans', Verdana, sans-serif; letter-spacing: -.02em }
+  header { display: flex; align-items: center; gap: 4px; height: 50px; padding: 0 18px; background: linear-gradient(90deg, #fff6e2, #fff); border-bottom: 1px solid #e8e8ee }
+  .brand { margin-right: auto; line-height: 1.2 }
+  .brand b { font-size: 15px; color: #c0491a }
+  .brand span { display: block; font-size: 10.5px; color: #6a6a7c }
+  nav { display: flex; gap: 2px; font-size: 12px; font-weight: 700 }
+  nav span { padding: 7px 11px; border-radius: 6px }
+  .hot { background: linear-gradient(90deg, #e8ae0c, #dd2a24); color: #fff }
+  main { padding: 14px 18px; display: grid; gap: 12px }
+  .title { display: flex; align-items: center; justify-content: space-between }
+  h1 { font-size: 22px; line-height: 1.2; color: #c07d06 }
+  .demo { padding: 5px 14px; border: 2px dashed #b3261e; border-radius: 6px; background: #fff3c4; color: #a01c15; font-weight: 700; font-size: 14px }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px }
+  .box { background: #fff; border: 1px solid #e4e4ec; border-radius: 8px; padding: 11px 14px }
+  .box small { color: #6a6a7c; font-size: 11px }
+  .box strong { display: block; font-size: 20px; line-height: 1.35 }
+  .cols { display: grid; grid-template-columns: 1.55fr 1fr; gap: 12px }
+  h2 { font-size: 14px }
+  .legend { float: right; font-size: 11px; color: #4d4d5e }
+  .legend i { display: inline-block; width: 9px; height: 9px; margin: 0 4px 0 12px; border-radius: 50% }
+  svg { display: block; width: 100%; margin-top: 10px }
+  svg text { font-size: 11px; fill: #6a6a7c }
+  table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 12px }
+  td { padding: 7.5px 0; border-top: 1px solid #eeeef3 }
+  td:last-child { text-align: right; font-weight: 700; white-space: nowrap }
+  td small { display: block }
+  .stock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 8px; font-size: 12px }
+  .bar { height: 8px; margin-top: 5px; border-radius: 4px; background: #f0ead9; overflow: hidden }
+  .bar i { display: block; height: 100%; background: #e8ae0c }
+</style>
+<header>
+  <p class="brand"><b>Giresun Yumurta</b><span>Muhasebe Sistemi</span></p>
+  <nav><span class="hot">Ana Sayfa</span><span>Müşteriler</span><span>Ürünler</span><span>Satış</span><span>Kasa</span><span>Giderler</span><span>Raporlar</span><span>Yönetim</span></nav>
+</header>
+<main>
+  <div class="title"><h1>Genel Bakış</h1><p class="demo">DEMO VERİ: bütün ad ve tutarlar uydurma</p></div>
+  <div class="cards">
+    <div class="box"><small>Bugünkü satış</small><strong style="color:#c4231c">₺12.345,00</strong><small>6 fiş</small></div>
+    <div class="box"><small>Bugünkü tahsilat</small><strong style="color:#177a35">₺10.000,00</strong><small>4 ödeme</small></div>
+    <div class="box"><small>Toplam alacak</small><strong style="color:#a66300">₺54.321,00</strong><small>9 müşteri</small></div>
+    <div class="box"><small>Kayıtlı müşteri</small><strong style="color:#2456c7">24</strong><small>Hepsi hayalî</small></div>
+  </div>
+  <div class="cols">
+    <div class="box">
+      <p class="legend"><i style="background:#dd2a24"></i>Satış<i style="background:#1f9a48"></i>Tahsilat</p>
+      <h2>Son 14 gün</h2>
+      <svg id="chart" viewBox="0 0 560 218"></svg>
+    </div>
+    <div class="box">
+      <h2>Son satışlar</h2>
+      <table>
+        <tr><td>Örnek Market<small>10 koli, 30’lu viyol</small></td><td>₺3.000,00</td></tr>
+        <tr><td>Hayalî Bakkal<small>4 koli, 15’li viyol</small></td><td>₺1.200,00</td></tr>
+        <tr><td>Deneme Pastanesi<small>12 koli, 30’lu viyol</small></td><td>₺3.600,00</td></tr>
+        <tr><td>Omlet Kafe (uydurma)<small>5 koli, 30’lu viyol</small></td><td>₺1.500,00</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="box">
+    <h2>Stok</h2>
+    <div class="stock">
+      <div>30’lu viyol, L boy: <b>120 koli</b><div class="bar"><i style="width:80%"></i></div></div>
+      <div>15’li viyol, sarı: <b>75 koli</b><div class="bar"><i style="width:50%"></i></div></div>
+      <div>15’li viyol, beyaz: <b>45 koli</b><div class="bar"><i style="width:30%"></i></div></div>
+    </div>
+  </div>
+</main>
+<script>
+  const sales = [5, 7, 6, 9, 8, 4, 6, 8, 10, 9, 11, 7, 9, 12];
+  const paid = [4, 5, 7, 6, 8, 5, 5, 7, 8, 9, 9, 8, 7, 10];
+  const x = (i) => 40 + i * 39.5;
+  const y = (v) => 190 - v * 14.5;
+  const line = (d) => d.map((v, i) => (i ? `C${x(i) - 18} ${y(d[i - 1])} ${x(i) - 21} ${y(v)} ${x(i)} ${y(v)}` : `M${x(0)} ${y(v)}`)).join('');
+  document.getElementById('chart').innerHTML =
+    [0, 4, 8, 12].map((v) => `<path d="M40 ${y(v)}H554" stroke="#e8e8ee"/><text x="32" y="${y(v) + 4}" text-anchor="end">₺${v}b</text>`).join('') +
+    sales.map((_, i) => (i % 2 ? '' : `<text x="${x(i)}" y="210" text-anchor="middle">${i + 1}. gün</text>`)).join('') +
+    `<path d="${line(sales)}V190H40Z" fill="#dd2a24" opacity=".1"/><path d="${line(sales)}" fill="none" stroke="#dd2a24" stroke-width="2.5"/><path d="${line(paid)}" fill="none" stroke="#1f9a48" stroke-width="2.5"/>`;
+</script>
+</html>

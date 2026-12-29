@@ -186,13 +186,16 @@ function ProjectCard({project}: {project: Project}) {
   const name = project.name[locale];
 
   const picture = project.image ? (
-    <Image
-      src={project.image.src}
-      alt={project.image.alt[locale]}
-      width={1200}
-      height={750}
-      sizes="(min-width: 700px) 360px, calc(100vw - 60px)"
-    />
+    <>
+      <Image
+        src={project.image.src}
+        alt={project.image.alt[locale]}
+        width={1200}
+        height={750}
+        sizes="(min-width: 700px) 360px, calc(100vw - 60px)"
+      />
+      {project.image.demo && <span className={s.drawing}>{t('demo')}</span>}
+    </>
   ) : project.cover ? (
     <>
       <Cover id={project.cover} />
