@@ -1,7 +1,21 @@
+import {useTranslations} from 'next-intl';
 import {setRequestLocale} from 'next-intl/server';
+import CafeScreen from '@/components/CafeScreen';
+import ModeGate from '@/components/ModeGate';
 import RetroPage from '@/components/retro/RetroPage';
+import type {Locale} from '@/content';
+import {modeScript} from '@/lib/mode';
 
-export default function Home({params: {locale}}: {params: {locale: string}}) {
+export default function Home({params: {locale}}: {params: {locale: Locale}}) {
   setRequestLocale(locale);
-  return <RetroPage />;
+  const t = useTranslations('Cafe');
+
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{__html: modeScript}} />
+      <ModeGate locale={locale} cafe={<CafeScreen />} skipLabel={t('skip')}>
+        <RetroPage />
+      </ModeGate>
+    </>
+  );
 }

@@ -1,0 +1,141 @@
+.button {
+  min-height: 34px;
+  padding: 5px 16px;
+  background: linear-gradient(#fffef2, #ffd84d);
+  border: 2px solid #8a6a10;
+  border-radius: 4px;
+  color: #1b1b2a;
+  font-weight: 700;
+}
+.button:hover {
+  background: #ffd400;
+}
+.button:active {
+  transform: translateY(1px);
+}
+
+/* Beni Oku */
+.note {
+  min-height: 100%;
+  padding: 20px 26px 26px;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.note p {
+  max-width: 66ch;
+}
+.note p + p {
+  margin-top: 10px;
+}
+.noteTitle {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+.note .noteRole {
+  margin: 2px 0 14px;
+  color: #4a4a5c;
+}
+.note h4 {
+  margin: 18px 0 4px;
+  color: #b00000;
+  font-size: 15px;
+  font-weight: 700;
+}
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.shortcuts button,
+.shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #b9cbe4;
+  background: #f3f8ff;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.shortcuts button:hover,
+.shortcuts a:hover {
+  background: #ffe9a3;
+  border-color: #c79a2a;
+}
+.shortcuts svg {
+  flex: none;
+}
+.shortcuts b {
+  display: block;
+  font-size: 14px;
+}
+
+/* Geçici pencereler */
+.soon {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 100%;
+  padding: 22px 26px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.soon svg {
+  flex: none;
+}
+.soon h3 {
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.soon .button {
+  margin-top: 14px;
+}
+
+/* Duvar kâğıdı */
+.wallpapers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  padding: 16px 18px;
+  font-size: 14px;
+}
+.wallpapers legend {
+  float: left;
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+.wallpapers label {
+  cursor: pointer;
+}
+.wallpapers svg {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  border: 3px solid #fff;
+  outline: 2px solid #8fa6c6;
+}
+.wallpapers label:hover svg {
+  outline-color: var(--navy);
+}
+.wallpapers input:checked + svg {
+  outline: 4px solid #e08a00;
+}
+.wallpapers input:focus-visible + svg {
+  box-shadow: 0 0 0 7px var(--red);
+}
+.wallpapers span {
+  display: block;
+  padding-top: 7px;
+  text-align: center;
+}
+.wallpapers input:checked ~ span {
+  font-weight: 700;
+}

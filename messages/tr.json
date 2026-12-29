@@ -3,6 +3,14 @@
     "title": "Taha Dülger | Web Sayfama Hoş Geldiniz",
     "cvTitle": "Taha Dülger | Özgeçmiş"
   },
+  "Cafe": {
+    "sign": "İNTERNET KAFE",
+    "notice1": "SESSİZ OLALIM",
+    "notice2": "Komşu masa CS’de",
+    "opened": "Masa 7 açıldı",
+    "enjoy": "İyi eğlenceler!",
+    "skip": "Geçmek için tıkla"
+  },
   "Welcome": {
     "line1": "Web Sayfama",
     "line2": "Hoş Geldiniz!!!",
@@ -81,7 +89,8 @@
     "counterNote": "Sayı yalnızca senin cihazında tutulur.",
     "resolution": "En iyi 800x600 çözünürlükte görüntülenir.",
     "resolutionNote": "Şaka. Her ekranda çalışır.",
-    "updated": "Son güncelleme: {date}"
+    "updated": "Son güncelleme: {date}",
+    "pc": "PC sürümünü gör"
   },
   "Cv": {
     "back": "Web sayfasına dön",

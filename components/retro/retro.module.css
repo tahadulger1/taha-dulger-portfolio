@@ -322,7 +322,8 @@
 @keyframes blink {
   70% {
     background: var(--yellow);
-    color: var(--red);
+    /* --red sarı üstünde 4,5:1'in altında kalıyor */
+    color: #a00000;
   }
 }
 .picture {
@@ -543,6 +544,9 @@
 }
 .digits b + b {
   border-left: 1px solid #444;
+}
+.pcSwitch {
+  margin-top: 14px;
 }
 .counter small {
   margin-top: 6px;

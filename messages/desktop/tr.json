@@ -1,0 +1,72 @@
+{
+  "Desktop": {
+    "label": "Masaüstü",
+    "icons": "Masaüstü simgeleri",
+    "webVersion": "Web sayfası sürümü"
+  },
+  "Apps": {
+    "readme": "Beni Oku.txt",
+    "projects": "Projelerim",
+    "pictures": "Görsellerim",
+    "documents": "Belgelerim",
+    "computer": "Bilgisayarım",
+    "internet": "Internet",
+    "messenger": "Messenger",
+    "eggfield": "Yumurta Tarlası",
+    "recycle": "Geri Dönüşüm Kutusu",
+    "wallpaper": "Duvar kâğıdı",
+    "cv": "Hızlı CV"
+  },
+  "Window": {
+    "minimize": "Simge durumuna küçült",
+    "maximize": "Ekranı kapla",
+    "restore": "Önceki boyuta getir",
+    "close": "Kapat"
+  },
+  "Taskbar": {
+    "label": "Görev çubuğu",
+    "start": "Başlat",
+    "windows": "Açık pencereler",
+    "language": "English version"
+  },
+  "Start": {
+    "label": "Başlat menüsü",
+    "greeting": "Masa 7",
+    "leave": "Masadan kalk"
+  },
+  "Menu": {
+    "label": "Masaüstü menüsü",
+    "refresh": "Yenile",
+    "wallpaper": "Duvar kâğıdını değiştir",
+    "minimizeAll": "Bütün pencereleri küçült"
+  },
+  "Hint": {
+    "title": "Yabancı değilsin ama hatırlatalım",
+    "text": "Klasörler çift tıklamayla açılır.",
+    "close": "İpucunu kapat"
+  },
+  "ReadMe": {
+    "approach": "Nasıl çalışırım?",
+    "where": "Nereye tıklamalı?",
+    "hints": {
+      "projects": "Yaptığım işler",
+      "documents": "Okul, deneyim, programlar",
+      "computer": "Yeteneklerim",
+      "messenger": "Bana yaz",
+      "cv": "Acelen varsa tek sayfa"
+    }
+  },
+  "Soon": {
+    "title": "Kurulum sürüyor",
+    "text": "Bu program henüz kurulmadı. Kafenin sahibi disketi arıyor.",
+    "withSection": "Bu pencere henüz hazır değil. Aynı içerik şimdilik web sayfasında duruyor.",
+    "open": "Web sayfasında aç"
+  },
+  "Wallpaper": {
+    "pick": "Bir manzara seç",
+    "day": "Gündüz",
+    "sunset": "Gün batımı",
+    "night": "Gece",
+    "snow": "Kar"
+  }
+}

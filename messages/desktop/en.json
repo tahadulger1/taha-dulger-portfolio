@@ -1,0 +1,72 @@
+{
+  "Desktop": {
+    "label": "Desktop",
+    "icons": "Desktop icons",
+    "webVersion": "Web page version"
+  },
+  "Apps": {
+    "readme": "Read Me.txt",
+    "projects": "My Projects",
+    "pictures": "My Pictures",
+    "documents": "My Documents",
+    "computer": "My Computer",
+    "internet": "Internet",
+    "messenger": "Messenger",
+    "eggfield": "Egg Field",
+    "recycle": "Recycle Bin",
+    "wallpaper": "Wallpaper",
+    "cv": "Quick CV"
+  },
+  "Window": {
+    "minimize": "Minimise",
+    "maximize": "Maximise",
+    "restore": "Restore size",
+    "close": "Close"
+  },
+  "Taskbar": {
+    "label": "Taskbar",
+    "start": "Start",
+    "windows": "Open windows",
+    "language": "Türkçe sürüm"
+  },
+  "Start": {
+    "label": "Start menu",
+    "greeting": "Desk 7",
+    "leave": "Leave the desk"
+  },
+  "Menu": {
+    "label": "Desktop menu",
+    "refresh": "Refresh",
+    "wallpaper": "Change the wallpaper",
+    "minimizeAll": "Minimise all windows"
+  },
+  "Hint": {
+    "title": "You know this one, but just in case",
+    "text": "Folders open with a double click.",
+    "close": "Close the hint"
+  },
+  "ReadMe": {
+    "approach": "How do I work?",
+    "where": "Where to click?",
+    "hints": {
+      "projects": "Things I’ve built",
+      "documents": "School, experience, programmes",
+      "computer": "My skills",
+      "messenger": "Write to me",
+      "cv": "One page, if you’re in a hurry"
+    }
+  },
+  "Soon": {
+    "title": "Setup in progress",
+    "text": "This program isn’t installed yet. The café owner is looking for the floppy disk.",
+    "withSection": "This window isn’t ready yet. For now the same content lives on the web page.",
+    "open": "Open it on the web page"
+  },
+  "Wallpaper": {
+    "pick": "Pick a view",
+    "day": "Daytime",
+    "sunset": "Sunset",
+    "night": "Night",
+    "snow": "Snow"
+  }
+}

@@ -14,6 +14,7 @@ import {
 } from '@/content';
 import {Link} from '@/i18n/routing';
 import {Avatar, Cover, Envelope} from './art';
+import PcSwitch from './PcSwitch';
 import VisitCounter from './VisitCounter';
 import WordArt from './WordArt';
 import s from './retro.module.css';
@@ -404,6 +405,7 @@ function Footer() {
       <p>
         {t('resolution')} <small>{t('resolutionNote')}</small>
       </p>
+      <PcSwitch label={t('pc')} className={`${s.button} ${s.pcSwitch}`} />
       <p>
         © 2026 {profile.name}. {t('updated', {date: lastUpdated[locale]})}
       </p>

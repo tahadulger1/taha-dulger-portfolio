@@ -37,7 +37,7 @@ export default function LocaleLayout({children, params: {locale}}: Props) {
   setRequestLocale(locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <body>
         {/* Metinler sunucuda çizilir; tarayıcıya yalnızca dil bilgisi gider. */}
         <NextIntlClientProvider locale={locale} messages={null}>

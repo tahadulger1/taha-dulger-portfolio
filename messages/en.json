@@ -3,6 +3,14 @@
     "title": "Taha Dülger | Welcome to My Web Page",
     "cvTitle": "Taha Dülger | Résumé"
   },
+  "Cafe": {
+    "sign": "INTERNET CAFÉ",
+    "notice1": "QUIET, PLEASE",
+    "notice2": "Next desk is in CS",
+    "opened": "Desk 7 is open",
+    "enjoy": "Have fun!",
+    "skip": "Click to skip"
+  },
   "Welcome": {
     "line1": "Welcome to",
     "line2": "My Web Page!!!",
@@ -81,7 +89,8 @@
     "counterNote": "The number is kept only on your device.",
     "resolution": "Best viewed at 800x600.",
     "resolutionNote": "Just kidding. It works on every screen.",
-    "updated": "Last updated: {date}"
+    "updated": "Last updated: {date}",
+    "pc": "See the PC version"
   },
   "Cv": {
     "back": "Back to the web page",
