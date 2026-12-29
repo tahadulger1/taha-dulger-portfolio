@@ -59,7 +59,14 @@ Toplam en fazla 3 saniye sürer, tıklayınca geçilir, ikinci ziyarette atlanı
 - Klasör simgesi çift tıkla, menü öğesi tek tıkla açılır; ilk açılışta küçük bir ipucu gösterilir.
 
 ### Proje klasörü
-Her klasörde: `Proje Hakkında.txt`, görseller, kullanılan teknolojiler ve varsa "Siteyi Aç". Site, eski tarayıcı penceresinde gösterilir. Bir site gömülmeye izin vermiyorsa ekran görüntüsü ile yeni sekme bağlantısı çıkar.
+Her klasörde: `Proje Hakkında.txt`, görseller, kullanılan teknolojiler ve varsa "Siteyi Aç". Site, eski tarayıcı penceresinde gösterilir. Gömülmeye izin vermeyen sitelerde pencerede kaydırılabilir tam sayfa görüntüsü ve "Yeni sekmede aç" düğmesi çıkar.
+
+| Site | Pencere içinde | Kontrol (29.12.2026) |
+|---|---|---|
+| Dol-Sef | Canlı açılır | Engel başlığı yok |
+| Athletic Sport Center | Canlı açılır | Engel başlığı yok |
+| Optimi.gg | Görüntü + bağlantı | `X-Frame-Options: SAMEORIGIN` |
+| Giresun Yumurta | Görüntü + bağlantı | `X-Frame-Options: DENY` |
 
 ### Sürprizler
 - **Tavuk yardımcı:** Arada bir laf atar, tek tıkla susturulur.
@@ -191,7 +198,7 @@ Her aşama sonunda ekran görüntüsüyle birlikte bakılır. `main` dalına anc
 - [ ] Telefon görünümü masaüstü kodunu indirmiyor
 - [ ] Lighthouse mobil: performans ve erişilebilirlik en az 90
 - [ ] Bütün dış bağlantılar, giriş yapılmamış bir tarayıcıda da açılıyor
-- [ ] Projelerin gömülme izni tek tek denendi
+- [ ] Dol-Sef ve Athletic pencere içinde gerçekten çalışıyor (Dol-Sef'te harita ve canlı veri dahil)
 
 ## 10. Açık konular
 
