@@ -2,11 +2,12 @@ import type {Metadata, Viewport} from 'next';
 import {NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
+import {use} from 'react';
 import {profile, type Locale} from '@/content';
 import {routing} from '@/i18n/routing';
 import '../globals.css';
 
-type Props = {children: React.ReactNode; params: {locale: string}};
+type Props = {children: React.ReactNode; params: Promise<{locale: string}>};
 
 const isLocale = (value: string): value is Locale => (routing.locales as readonly string[]).includes(value);
 
@@ -16,7 +17,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {themeColor: '#4fa8f5'};
 
-export async function generateMetadata({params: {locale}}: Omit<Props, 'children'>): Promise<Metadata> {
+export async function generateMetadata({params}: Omit<Props, 'children'>): Promise<Metadata> {
+  const {locale} = await params;
   if (!isLocale(locale)) return {};
   const t = await getTranslations({locale, namespace: 'Meta'});
   const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -32,12 +34,14 @@ export async function generateMetadata({params: {locale}}: Omit<Props, 'children
   };
 }
 
-export default function LocaleLayout({children, params: {locale}}: Props) {
+export default function LocaleLayout({children, params}: Props) {
+  const {locale} = use(params);
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    // data-scroll-behavior: sayfa değişirken yumuşak kaydırma devre dışı kalır
+    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         {/* Metinler sunucuda çizilir; tarayıcıya yalnızca dil bilgisi gider. */}
         <NextIntlClientProvider locale={locale} messages={null}>

@@ -1,13 +1,15 @@
 import type {Metadata} from 'next';
 import {useTranslations} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {use} from 'react';
 import {cvFile, education, experience, profile, projects, skills, type Locale} from '@/content';
 import {Link, routing} from '@/i18n/routing';
 import PrintButton from './PrintButton';
 
-type Props = {params: {locale: Locale}};
+type Props = {params: Promise<{locale: string}>};
 
-export async function generateMetadata({params: {locale}}: Props): Promise<Metadata> {
+export async function generateMetadata({params}: Props): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
   const t = await getTranslations({locale, namespace: 'Meta'});
   return {
     title: t('cvTitle'),
@@ -20,7 +22,8 @@ export async function generateMetadata({params: {locale}}: Props): Promise<Metad
 
 const shortUrl = (url: string) => url.replace(/^https:\/\//, '');
 
-export default function CvPage({params: {locale}}: Props) {
+export default function CvPage({params}: Props) {
+  const locale = use(params).locale as Locale;
   setRequestLocale(locale);
   const t = useTranslations('Cv');
   const welcome = useTranslations('Welcome');
