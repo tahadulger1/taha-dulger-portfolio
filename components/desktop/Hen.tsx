@@ -1,5 +1,5 @@
 /** Kafenin tavuğu. */
-export default function Hen({className}: {className?: string}) {
+export default function Hen({className, mood = 'calm'}: {className?: string; mood?: 'calm' | 'shocked'}) {
   return (
     <svg viewBox="0 0 200 210" className={className} aria-hidden="true" focusable="false">
       <ellipse cx="100" cy="199" rx="62" ry="8" fill="#1b1b2a" opacity=".16" />
@@ -17,8 +17,8 @@ export default function Hen({className}: {className?: string}) {
         <path d="M154 66l28 10-28 12Z" fill="#ffc42e" />
         <path d="M150 90q14 4 8 20-14 2-16-14Z" fill="#d42a1a" />
       </g>
-      <circle cx="132" cy="64" r="11" fill="#fff" stroke="#1b1b2a" strokeWidth="4" />
-      <circle cx="135" cy="65" r="5" fill="#1b1b2a" />
+      <circle cx="132" cy="64" r={mood === 'shocked' ? 15 : 11} fill="#fff" stroke="#1b1b2a" strokeWidth="4" />
+      <circle cx={mood === 'shocked' ? 132 : 135} cy="65" r={mood === 'shocked' ? 2.5 : 5} fill="#1b1b2a" />
     </svg>
   );
 }

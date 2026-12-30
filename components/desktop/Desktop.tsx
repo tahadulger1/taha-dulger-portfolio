@@ -15,7 +15,9 @@ import {
 import {profile, type Locale} from '@/content';
 import {changeMode} from '@/lib/mode';
 import {storage} from '@/lib/storage';
+import BlueScreen from './BlueScreen';
 import {DesktopContext, useDesktop, type DesktopApi} from './context';
+import HenHelper from './HenHelper';
 import {Icon} from './icons';
 import {vanish} from './motion';
 import {apps, desktopApps, type AppId} from './registry';
@@ -30,6 +32,8 @@ import s from './desktop.module.css';
 
 const WALLPAPER_KEY = 'masa7:wallpaper';
 const HINT_KEY = 'masa7:hint-seen';
+const HEN_KEY = 'masa7:hen';
+const TIMER_KEY = 'masa7:timer';
 const TASKBAR_HEIGHT = 42;
 
 export default function DesktopRoot({locale, messages}: {locale: Locale; messages: Record<string, unknown>}) {
@@ -38,6 +42,19 @@ export default function DesktopRoot({locale, messages}: {locale: Locale; message
       <Desktop />
     </TextProvider>
   );
+}
+
+/** Açık başlayan, kapatılınca hatırlanan küçük ekler. */
+function useExtra(key: string) {
+  const [on, setOn] = useState(() => storage.get(key) !== '0');
+  const set = useCallback(
+    (next: boolean) => {
+      setOn(next);
+      storage.set(key, next ? '1' : '0');
+    },
+    [key]
+  );
+  return [on, set] as const;
 }
 
 const currentArea = (): Area => ({w: window.innerWidth, h: window.innerHeight - TASKBAR_HEIGHT});
@@ -58,6 +75,11 @@ function Desktop() {
   const areaRef = useRef(area);
   areaRef.current = area;
 
+  const [hen, setHen] = useExtra(HEN_KEY);
+  const [timer, setTimer] = useExtra(TIMER_KEY);
+  const [timerPanel, setTimerPanel] = useState(false);
+  const [crashed, setCrashed] = useState(false);
+  const recover = useCallback(() => setCrashed(false), []);
   const [paths, setPaths] = useState<DesktopApi['paths']>({});
 
   const setPath = useCallback((id: AppId, path: string) => setPaths((all) => ({...all, [id]: path})), []);
@@ -81,6 +103,7 @@ function Desktop() {
       paths,
       setPath,
       goToWeb: () => changeMode('web'),
+      crash: () => setCrashed(true),
       wallpaper,
       setWallpaper: (id) => {
         setWallpaperState(id);
@@ -166,6 +189,15 @@ function Desktop() {
         <div className={s.surface} onContextMenu={onContextMenu}>
           <Wallpaper id={wallpaper} className={s.wallpaper} />
           <Icons key={refreshes} blink={refreshes > 0} onOpen={dismissHint} />
+          {hen && (
+            <HenHelper
+              windows={state.windows}
+              active={active}
+              area={area}
+              quiet={hint || timerPanel || menu !== null || crashed}
+              onDismiss={() => setHen(false)}
+            />
+          )}
           {state.windows.map((win) => (
             <Window
               key={win.id}
@@ -185,6 +217,9 @@ function Desktop() {
           startOpen={startOpen}
           setStartOpen={setStartOpen}
           dispatch={dispatch}
+          timer={timer}
+          onHideTimer={() => setTimer(false)}
+          onTimerPanel={setTimerPanel}
         />
         {menu && (
           <ContextMenu
@@ -193,8 +228,13 @@ function Desktop() {
             onClose={() => setMenu(null)}
             onRefresh={() => setRefreshes((n) => n + 1)}
             onMinimizeAll={() => dispatch({type: 'minimizeAll'})}
+            extras={[
+              {id: 'hen', on: hen, set: setHen},
+              {id: 'timer', on: timer, set: setTimer}
+            ]}
           />
         )}
+        {crashed && <BlueScreen onClose={recover} />}
       </main>
     </DesktopContext.Provider>
   );
@@ -274,7 +314,8 @@ function ContextMenu({
   area,
   onClose,
   onRefresh,
-  onMinimizeAll
+  onMinimizeAll,
+  extras
 }: {
   x: number;
   y: number;
@@ -282,6 +323,7 @@ function ContextMenu({
   onClose: () => void;
   onRefresh: () => void;
   onMinimizeAll: () => void;
+  extras: {id: string; on: boolean; set: (on: boolean) => void}[];
 }) {
   const t = useText('Menu');
   const desktop = useText('Desktop');
@@ -322,6 +364,21 @@ function ContextMenu({
     >
       {item(t('refresh'), onRefresh)}
       {item(t('minimizeAll'), onMinimizeAll)}
+      <hr />
+      {extras.map(({id, on, set}) => (
+        <button
+          key={id}
+          type="button"
+          role="menuitemcheckbox"
+          aria-checked={on}
+          onClick={() => {
+            onClose();
+            set(!on);
+          }}
+        >
+          {t(id)}
+        </button>
+      ))}
       <hr />
       {item(t('wallpaper'), () => openApp('wallpaper'))}
       {item(desktop('webVersion'), () => goToWeb())}

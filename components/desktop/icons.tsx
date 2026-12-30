@@ -10,6 +10,14 @@ const art = {
       <path d="M3 20h42l-3 20q0 2-2 2H7q-2 0-2-2Z" fill="#ffd04a" stroke={O} strokeWidth="2.5" strokeLinejoin="round" />
     </>
   ),
+  script: (
+    <>
+      <path d="M5 8h38v32H5Z" fill="#fffef2" stroke={O} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M5 8h38v8H5Z" fill="#2f7be0" stroke={O} strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M24 20v11" stroke="#c40000" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="24" cy="36" r="2.6" fill="#c40000" />
+    </>
+  ),
   drive: (
     <>
       <path d="M10 13h28l7 15H3Z" fill="#ece6d2" stroke={O} strokeWidth="2.5" strokeLinejoin="round" />

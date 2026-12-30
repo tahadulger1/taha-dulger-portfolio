@@ -13,6 +13,8 @@ const effects = {
   close: {wave: 'triangle', volume: 0.09, notes: [[0, 0.12, 560, 330]]},
   minimize: {wave: 'sine', volume: 0.09, notes: [[0, 0.16, 620, 240]]},
   error: {wave: 'square', volume: 0.035, notes: [[0, 0.14, 220], [0.17, 0.26, 165]]},
+  tick: {wave: 'triangle', volume: 0.07, notes: [[0, 0.05, 520]]},
+  crack: {wave: 'square', volume: 0.04, notes: [[0, 0.05, 900, 300], [0.06, 0.25, 260, 90]]},
   nudge: {wave: 'square', volume: 0.035, notes: [[0, 0.06, 130], [0.09, 0.06, 150], [0.18, 0.06, 130], [0.27, 0.06, 150], [0.36, 0.08, 130]]},
   message: {wave: 'sine', volume: 0.12, notes: [[0, 0.14, 660], [0.12, 0.3, 880]]}
 } satisfies Record<string, Effect>;

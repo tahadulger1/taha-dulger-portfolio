@@ -3,6 +3,7 @@ import {useEffect, useState, type Dispatch} from 'react';
 import {profile, type Locale} from '@/content';
 import {Link} from '@/i18n/routing';
 import {Avatar} from '../retro/art';
+import CafeTimer from './CafeTimer';
 import {useDesktop, useWindowTitle} from './context';
 import {Icon} from './icons';
 import {apps, type AppId} from './registry';
@@ -119,13 +120,19 @@ export default function Taskbar({
   active,
   startOpen,
   setStartOpen,
-  dispatch
+  dispatch,
+  timer,
+  onHideTimer,
+  onTimerPanel
 }: {
   windows: Win[];
   active?: AppId;
   startOpen: boolean;
   setStartOpen: (open: boolean) => void;
   dispatch: Dispatch<WindowsAction>;
+  timer: boolean;
+  onHideTimer: () => void;
+  onTimerPanel: (open: boolean) => void;
 }) {
   const t = useText('Taskbar');
   const title = useWindowTitle();
@@ -163,6 +170,7 @@ export default function Taskbar({
         ))}
       </ul>
       <div className={s.tray}>
+        {timer && <CafeTimer onHide={onHideTimer} onPanel={onTimerPanel} />}
         <SoundToggle />
         <Link href="/" locale={other} hrefLang={other} aria-label={`${locale.toUpperCase()}, ${t('language')}`} title={t('language')}>
           {locale.toUpperCase()}

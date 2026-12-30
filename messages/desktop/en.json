@@ -41,7 +41,9 @@
     "label": "Desktop menu",
     "refresh": "Refresh",
     "wallpaper": "Change the wallpaper",
-    "minimizeAll": "Minimise all windows"
+    "minimizeAll": "Minimise all windows",
+    "hen": "Let the hen talk",
+    "timer": "Show the café timer"
   },
   "Hint": {
     "title": "You know this one, but just in case",
@@ -58,10 +60,6 @@
       "messenger": "Write to me",
       "cv": "One page, if you’re in a hurry"
     }
-  },
-  "Soon": {
-    "title": "Setup in progress",
-    "text": "This program isn’t installed yet. The café owner is looking for the floppy disk."
   },
   "Wallpaper": {
     "pick": "Pick a view",
@@ -108,7 +106,8 @@
     "program": "Programmes",
     "cardNote": "These are information cards, not the documents themselves.",
     "grade": "Grade average",
-    "pdf": "CV.pdf"
+    "pdf": "CV.pdf",
+    "script": "DO_NOT_OPEN.bat"
   },
   "Computer": {
     "system": "System properties",
@@ -177,5 +176,83 @@
     "why": "Why is it here?",
     "empty": "Empty the bin",
     "emptied": "Cannot empty the bin: the memories are in use by another program."
+  },
+  "EggField": {
+    "left": "Eggs",
+    "time": "Seconds",
+    "restart": "New game",
+    "field": "Egg field",
+    "ready": "The hen hid her eggs in the grass. Don’t step on one.",
+    "playing": "A number shows how many eggs are around it.",
+    "lost": "Crack! The hen saw that.",
+    "won": "Every egg is safe! {seconds} seconds.",
+    "wonRecord": "Every egg is safe! Your record: {seconds} seconds.",
+    "level": "Difficulty",
+    "easy": "Coop",
+    "hard": "Farm",
+    "flagMode": "Click to plant flags",
+    "help": "Click: open. Right-click or F: flag. Arrow keys work too.",
+    "best": "Your best time: {seconds} s.",
+    "cell": "Row {row}, column {col}",
+    "closed": "closed",
+    "flagged": "flagged",
+    "empty": "empty",
+    "near": "eggs nearby: {count}",
+    "egg": "egg",
+    "broken": "broken egg"
+  },
+  "Hen": {
+    "label": "The hen",
+    "talk": "Talk to the hen",
+    "dismiss": "OK, hush",
+    "dismissNote": "Right-click the desktop to call her back",
+    "general": {
+      "tea": "Cluck. I’d bring you tea, but I have no hands.",
+      "wallpaper": "Right-click an empty spot to change the view. I like the snow.",
+      "bin": "Don’t look in the Recycle Bin. You looked, didn’t you?",
+      "eggs": "Watch your step in the Egg Field. Those are mine.",
+      "shake": "Shaking the window doesn’t make it faster. I tried.",
+      "author": "I built this site. Just kidding, you can’t code with a beak.",
+      "file": "There’s a strange .bat file in My Documents. Don’t open it."
+    },
+    "about": {
+      "projects": "Look in the ERP folder. I’m emotionally attached.",
+      "documents": "They want a diploma too? I only just hatched.",
+      "computer": "A computer that runs on tea. It freezes on coffee.",
+      "internet": "Don’t pick up the phone, you’ll cut the connection.",
+      "messenger": "Go on, write. Taha doesn’t bite. I do peck.",
+      "eggfield": "Easy! Watch your feet!",
+      "recycle": "Even old crazes can be recycled."
+    }
+  },
+  "Timer": {
+    "title": "Desk 7 timer",
+    "button": "Desk 7 timer: {time}",
+    "ok": "OK",
+    "extend": "Extend, it’s free",
+    "write": "Write to Taha",
+    "hide": "Hide the timer",
+    "status": {
+      "title": "Desk 7 is open",
+      "text": "Minutes spent here: {minutes}. You owe us nothing. Stay as long as you like."
+    },
+    "timeUp": {
+      "title": "Your time is running out. Extend it?",
+      "text": "It’s been five minutes already! If you’d like to say hello before you go, Messenger is open."
+    },
+    "extended": {
+      "title": "Time extended",
+      "text": "We made it unlimited. Don’t tell the cashier."
+    }
+  },
+  "BlueScreen": {
+    "title": "HEN_ERROR",
+    "what": "We told you not to open it. The hen sat on the keyboard and Desk 7 stopped.",
+    "code": "Error code: 0x00CLUCK (0xEGG, 0x00000007)",
+    "step1": "If this is the first time you’ve seen this screen, don’t worry. It’s our first time too.",
+    "step2": "If you’re seeing it again, you opened the file again.",
+    "step3": "Please don’t tell the café owner.",
+    "joke": "This is a joke. Nothing happened to your real computer.",
+    "continue": "Press any key or click to continue"
   }
 }

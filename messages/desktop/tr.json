@@ -41,7 +41,9 @@
     "label": "Masaüstü menüsü",
     "refresh": "Yenile",
     "wallpaper": "Duvar kâğıdını değiştir",
-    "minimizeAll": "Bütün pencereleri küçült"
+    "minimizeAll": "Bütün pencereleri küçült",
+    "hen": "Tavuk konuşsun",
+    "timer": "Süre sayacını göster"
   },
   "Hint": {
     "title": "Yabancı değilsin ama hatırlatalım",
@@ -58,10 +60,6 @@
       "messenger": "Bana yaz",
       "cv": "Acelen varsa tek sayfa"
     }
-  },
-  "Soon": {
-    "title": "Kurulum sürüyor",
-    "text": "Bu program henüz kurulmadı. Kafenin sahibi disketi arıyor."
   },
   "Wallpaper": {
     "pick": "Bir manzara seç",
@@ -108,7 +106,8 @@
     "program": "Programlar",
     "cardNote": "Bunlar bilgi kartıdır, belgenin kendisi değildir.",
     "grade": "Not ortalaması",
-    "pdf": "CV.pdf"
+    "pdf": "CV.pdf",
+    "script": "SAKIN_ACMA.bat"
   },
   "Computer": {
     "system": "Sistem özellikleri",
@@ -177,5 +176,83 @@
     "why": "Neden burada?",
     "empty": "Kutuyu boşalt",
     "emptied": "Kutu boşaltılamadı: hatıralar başka bir program tarafından kullanılıyor."
+  },
+  "EggField": {
+    "left": "Yumurta",
+    "time": "Saniye",
+    "restart": "Yeni oyun",
+    "field": "Yumurta tarlası",
+    "ready": "Tavuk yumurtaları çimene saklamış. Birine basma.",
+    "playing": "Sayı, çevredeki yumurtaları gösterir.",
+    "lost": "Çat! Tavuk bunu gördü.",
+    "won": "Bütün yumurtalar sağlam! {seconds} saniye.",
+    "wonRecord": "Bütün yumurtalar sağlam! Rekorun: {seconds} saniye.",
+    "level": "Zorluk",
+    "easy": "Kümes",
+    "hard": "Çiftlik",
+    "flagMode": "Tıklayınca bayrak dik",
+    "help": "Tıkla: aç. Sağ tık ya da F: bayrak. Oklarla da gezilir.",
+    "best": "En iyi süren: {seconds} sn.",
+    "cell": "{row}. satır, {col}. sütun",
+    "closed": "kapalı",
+    "flagged": "bayraklı",
+    "empty": "boş",
+    "near": "çevrede {count} yumurta",
+    "egg": "yumurta",
+    "broken": "kırık yumurta"
+  },
+  "Hen": {
+    "label": "Tavuk",
+    "talk": "Tavukla konuş",
+    "dismiss": "Tamam, sus",
+    "dismissNote": "Geri çağırmak için masaüstüne sağ tıkla",
+    "general": {
+      "tea": "Gıt gıt. Çay getirirdim ama elim yok.",
+      "wallpaper": "Boş yere sağ tıkla, manzarayı değiştir. Ben karı severim.",
+      "bin": "Geri Dönüşüm Kutusu’na bakma. Baktın, değil mi?",
+      "eggs": "Yumurta Tarlası’nda dikkatli yürü. Onlar benimkiler.",
+      "shake": "Pencereyi sallayınca hızlanmıyor. Denedim.",
+      "author": "Bu siteyi ben yaptım. Şaka, gagayla kod yazılmıyor.",
+      "file": "Belgelerim’de tuhaf bir .bat dosyası var. Sakın açma."
+    },
+    "about": {
+      "projects": "ERP klasörüne bak. Duygusal bir bağım var.",
+      "documents": "Bir de diploma soruyorlar. Ben yumurtadan yeni çıktım.",
+      "computer": "Çayla çalışan bilgisayar. Kahveye geçince donuyor.",
+      "internet": "Telefonu kaldırma, internet kopar.",
+      "messenger": "Yaz yaz, çekinme. Taha ısırmaz, ben gagalarım.",
+      "eggfield": "Yavaş bas, yavaş!",
+      "recycle": "Hevesler de geri dönüşür."
+    }
+  },
+  "Timer": {
+    "title": "Masa 7’nin süresi",
+    "button": "Masa 7’nin süresi: {time}",
+    "ok": "Tamam",
+    "extend": "Uzat, bedava",
+    "write": "Taha’ya yaz",
+    "hide": "Sayacı gizle",
+    "status": {
+      "title": "Masa 7 açık",
+      "text": "{minutes} dakikadır buradasın. Borcun: 0 TL. İstediğin kadar kal."
+    },
+    "timeUp": {
+      "title": "Süreniz doluyor, uzatalım mı?",
+      "text": "Beş dakika olmuş. Zaman ne çabuk geçti! Gitmeden bir selam yazmak istersen Messenger açık."
+    },
+    "extended": {
+      "title": "Süre uzatıldı",
+      "text": "Sınırsıza çevirdik. Kasaya bir şey deme."
+    }
+  },
+  "BlueScreen": {
+    "title": "TAVUK_HATASI",
+    "what": "Açma demiştik. Tavuk klavyenin üstüne oturdu ve Masa 7 durdu.",
+    "code": "Hata kodu: 0x0000GIT (0xYUMURTA, 0x00000007)",
+    "step1": "Bu ekranı ilk kez görüyorsan şaşırma, biz de ilk kez görüyoruz.",
+    "step2": "Tekrar görüyorsan dosyayı yine açmışsın demektir.",
+    "step3": "Kafenin sahibine haber verme.",
+    "joke": "Bu bir şaka. Gerçek bilgisayarına hiçbir şey olmadı.",
+    "continue": "Devam etmek için bir tuşa bas ya da tıkla"
   }
 }

@@ -314,8 +314,8 @@
   background: linear-gradient(#5fa6ee, #1f6fb8 10%, #1b65aa);
   border-left: 1px solid #0f3f78;
 }
-.tray a,
-.tray button {
+.tray > a,
+.tray > button {
   display: grid;
   place-items: center;
   min-width: 30px;
@@ -325,15 +325,15 @@
   font-size: 13px;
   font-weight: 700;
 }
-.tray button svg {
+.tray > button svg {
   width: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
 }
-.tray a:hover,
-.tray button:hover {
+.tray > a:hover,
+.tray > button:hover {
   background: #0f3f78;
 }
 .clock {
@@ -456,6 +456,12 @@
   outline: none;
   box-shadow: none;
 }
+.context button[aria-checked='true']::before {
+  content: '✓';
+  float: left;
+  width: 16px;
+  margin-left: -17px;
+}
 .context hr {
   margin: 3px 2px;
   border-color: #b8c0cf;
@@ -466,7 +472,8 @@
 .hint {
   position: absolute;
   right: 16px;
-  bottom: 14px;
+  /* tavuk açıksa tam başının üstünde durur */
+  bottom: 112px;
   z-index: 1000;
   display: flex;
   align-items: flex-start;

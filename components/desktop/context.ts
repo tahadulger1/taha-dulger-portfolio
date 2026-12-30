@@ -12,6 +12,8 @@ export type DesktopApi = {
   /** Pencereyi öne getirmeden içindeki yeri değiştirir. */
   setPath: (id: AppId, path: string) => void;
   goToWeb: () => void;
+  /** Şaka ekranını açar. */
+  crash: () => void;
   wallpaper: WallpaperId;
   setWallpaper: (id: WallpaperId) => void;
 };

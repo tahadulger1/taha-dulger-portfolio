@@ -10,7 +10,7 @@ export default function Documents() {
   const t = useText('Documents');
   const names = useText('Apps');
   const locale = useLocale();
-  const {openApp} = useDesktop();
+  const {openApp, crash} = useDesktop();
   const [path, go] = usePath('documents');
   const folder = folders.find((id) => id === path);
 
@@ -46,7 +46,8 @@ export default function Documents() {
           items={[
             ...folders.map((id) => ({id, label: t(id), onOpen: () => go(id)})),
             {id: 'cv', label: names('cv'), icon: 'cv', href: locale === 'tr' ? '/cv' : '/en/cv'},
-            {id: 'pdf', label: t('pdf'), icon: 'readme', href: cvFile(locale)}
+            {id: 'pdf', label: t('pdf'), icon: 'readme', href: cvFile(locale)},
+            {id: 'script', label: t('script'), icon: 'script', onOpen: crash}
           ]}
         />
       )}

@@ -77,32 +77,6 @@
   font-size: 14px;
 }
 
-/* Geçici pencereler */
-.soon {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  min-height: 100%;
-  padding: 22px 26px;
-  font-size: 14px;
-  line-height: 1.6;
-}
-.soon svg {
-  flex: none;
-}
-.soon .hen {
-  width: 130px;
-}
-.soon h3 {
-  margin-bottom: 4px;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-.soon .button {
-  margin-top: 14px;
-}
-
 /* Duvar kâğıdı */
 .wallpapers {
   display: grid;

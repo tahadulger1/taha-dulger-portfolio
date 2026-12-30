@@ -1,0 +1,131 @@
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  padding: 12px 12px 14px;
+}
+.top {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+  width: 290px;
+}
+.top p {
+  display: grid;
+  min-width: 76px;
+  padding: 3px 8px 5px;
+  background: #16240f;
+  color: #d8f5a0;
+  font-size: 13px;
+  text-align: center;
+}
+.top b {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.restart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 10px 4px;
+  border: 2px solid #8a6a10;
+  border-radius: 4px;
+  background: linear-gradient(#fffef2, #ffd84d);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.restart:hover {
+  background: #ffd400;
+}
+.hen {
+  width: 34px;
+  height: 36px;
+}
+.message {
+  min-height: 21px;
+  font-weight: 700;
+  text-align: center;
+}
+.field {
+  display: grid;
+  gap: 1px;
+  padding: 4px;
+  border: 3px solid #6b4420;
+  background: #8a5a2b;
+  user-select: none;
+  touch-action: manipulation;
+}
+.cell {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  background: #6cbf3b;
+  box-shadow: inset 2px 2px 0 #a6e07a, inset -2px -2px 0 #3e8a1e;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.cell:hover:not([data-open]) {
+  background: #86d653;
+}
+.game .cell:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid #00005c;
+  outline-offset: -1px;
+  box-shadow: 0 0 0 4px #ffd400;
+}
+.cell[data-open] {
+  background: #f2e3c2;
+  box-shadow: none;
+}
+.cell svg {
+  width: 26px;
+  height: 26px;
+}
+.cell[data-near='1'] {
+  color: #1c4fc4;
+}
+.cell[data-near='2'] {
+  color: #1f6114;
+}
+.cell[data-near='3'] {
+  color: #b3141c;
+}
+.cell[data-near='4'] {
+  color: #00005c;
+}
+.cell[data-near='5'] {
+  color: #7a2a00;
+}
+.cell[data-near='6'] {
+  color: #005a5a;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 22px;
+}
+.options fieldset {
+  display: flex;
+  gap: 14px;
+}
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.help {
+  max-width: 320px;
+  color: #55503c;
+  font-size: 13px;
+  text-align: center;
+}
