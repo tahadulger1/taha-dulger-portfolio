@@ -103,5 +103,11 @@
     "skills": "Yetenekler",
     "grade": "Not ortalaması {grade}",
     "download": "PDF indir"
+  },
+  "NotFound": {
+    "title": "Bu masa boş",
+    "text": "Aradığın sayfa burada yok. Ya taşındı ya da hiç açılmadı.",
+    "home": "Ana sayfaya dön",
+    "cv": "Hızlı CV"
   }
 }

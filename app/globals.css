@@ -19,8 +19,31 @@
   font-display: swap;
 }
 
+/*
+ * Retro Sans inene kadar görünen yazı. Aynı genişliğe ölçeklenir ki
+ * yazı tipi değişince satırlar kaymasın.
+ */
+@font-face {
+  font-family: 'Retro Yedek';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto'), local('Roboto-Regular');
+  font-weight: 400;
+  size-adjust: 113.5%;
+  ascent-override: 81.8%;
+  descent-override: 20.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Retro Yedek';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 700 900;
+  size-adjust: 118.9%;
+  ascent-override: 78%;
+  descent-override: 19.8%;
+  line-gap-override: 0%;
+}
+
 :root {
-  --font-retro: Verdana, 'Retro Sans', Tahoma, sans-serif;
+  --font-retro: Verdana, 'Retro Sans', 'Retro Yedek', Tahoma, sans-serif;
   --cream: #fffbea;
   --ink: #1b1b2a;
   --navy: #000080;

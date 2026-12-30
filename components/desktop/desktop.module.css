@@ -47,7 +47,8 @@
 }
 .icons {
   display: grid;
-  grid-template-rows: repeat(auto-fill, 90px);
+  /* iki satırlık adlar alttaki simgeye değmesin */
+  grid-template-rows: repeat(auto-fill, 98px);
   grid-auto-flow: column;
   grid-auto-columns: 116px;
   height: 100%;

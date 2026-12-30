@@ -103,5 +103,11 @@
     "skills": "Skills",
     "grade": "Grade average {grade}",
     "download": "Download PDF"
+  },
+  "NotFound": {
+    "title": "This desk is empty",
+    "text": "The page you’re looking for isn’t here. It moved, or it never opened.",
+    "home": "Back to the home page",
+    "cv": "Quick CV"
   }
 }

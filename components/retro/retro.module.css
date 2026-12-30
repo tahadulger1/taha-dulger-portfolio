@@ -254,7 +254,6 @@
 }
 .avatar figcaption {
   padding-top: 6px;
-  font-size: 0.875rem;
   line-height: 1.4;
 }
 .facts {
@@ -352,7 +351,6 @@
   line-height: 1.2;
 }
 .tech {
-  font-size: 0.9375rem;
   line-height: 1.5;
 }
 .cardLink {
@@ -525,7 +523,7 @@
 }
 .footer small {
   display: block;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: #cfe6ff;
 }
 .digits {

@@ -23,7 +23,7 @@ export const apps = {
   computer: {icon: 'computer', size: {w: 640, h: 620}, Content: Computer},
   internet: {icon: 'internet', size: {w: 980, h: 660}, Content: Internet},
   messenger: {icon: 'messenger', size: {w: 480, h: 620}, Content: Messenger},
-  eggfield: {icon: 'eggfield', size: {w: 450, h: 590}, Content: EggField},
+  eggfield: {icon: 'eggfield', size: {w: 460, h: 590}, Content: EggField},
   recycle: {icon: 'recycle', size: {w: 600, h: 470}, Content: Recycle},
   notepad: {icon: 'readme', size: {w: 540, h: 430}, Content: Notepad},
   wallpaper: {icon: 'wallpaper', size: {w: 520, h: 450}, Content: WallpaperPicker}
