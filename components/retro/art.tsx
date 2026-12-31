@@ -113,7 +113,30 @@ function VrCover() {
   );
 }
 
-const covers: Record<CoverId, () => React.ReactElement> = {planner: PlannerCover, vr: VrCover};
+/** Yirmi küçük tarayıcı penceresi; gerçek bir işletmeyi göstermez. */
+function DemosCover() {
+  const colors = ['#c40000', '#00007a', '#2f8a1c', '#e07a10', '#7a2a8a'];
+  return (
+    <>
+      <rect width="480" height="300" fill="#a9d8ff" />
+      {Array.from({length: 20}, (_, i) => {
+        const x = 18 + (i % 5) * 91;
+        const y = 16 + Math.floor(i / 5) * 69;
+        const color = colors[(i + Math.floor(i / 5) * 2) % colors.length];
+        return (
+          <g key={i}>
+            <rect x={x} y={y} width="80" height="60" fill="#fffef2" stroke="#1b1b2a" strokeWidth="3" />
+            <rect x={x + 2} y={y + 2} width="76" height="10" fill={color} />
+            <rect x={x + 8} y={y + 19} width="64" height="18" fill="#cfd6e4" />
+            <path d={`M${x + 8} ${y + 44}h${[52, 40, 60, 46][i % 4]}M${x + 8} ${y + 51}h${[34, 48, 30][i % 3]}`} stroke="#8d93a8" strokeWidth="3" />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+const covers: Record<CoverId, () => React.ReactElement> = {planner: PlannerCover, vr: VrCover, demos: DemosCover};
 
 export function Cover({id, className, title}: ArtProps & {id: CoverId}) {
   const Art = covers[id];

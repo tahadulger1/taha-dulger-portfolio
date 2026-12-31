@@ -149,11 +149,11 @@ export default function CvPage({params}: Props) {
 
 function CvSection({title, children}: {title: string; children: React.ReactNode}) {
   return (
-    <section className="mt-7 print:mt-2.5">
+    <section className="mt-7 print:mt-1.5">
       <h2 className="mb-3 border-b-2 border-[#000080] pb-1 text-lg font-bold text-[#000080] print:mb-1 print:break-after-avoid print:pb-0 print:text-[10pt]">
         {title}
       </h2>
-      <div className="space-y-4 print:space-y-[3pt]">{children}</div>
+      <div className="space-y-4 print:space-y-[2.5pt]">{children}</div>
     </section>
   );
 }

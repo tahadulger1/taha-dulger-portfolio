@@ -37,7 +37,7 @@ export const projects: Project[] = [
     kind: {tr: 'Ekip projesi', en: 'Team project'},
     summary: {
       tr: 'Giresun dolmuş hatları, durakları ve sefer saatleri rehberi. Backend tarafını geliştirdim; araç konumları şimdilik simülasyon.',
-      en: 'A guide to minibus lines, stops and timetables in Giresun. I built the backend; vehicle positions are simulated for now.'
+      en: 'Minibus lines and timetables in Giresun. I built the backend; vehicle positions are simulated for now.'
     },
     story: {
       tr: 'Giresun’da hangi dolmuş nereden, kaçta geçiyor? Ekipçe bunun cevabını yazdık, backend bende. Haritadaki araçlar şimdilik simülasyon; durakta onlara bakıp bekleme.',
@@ -127,6 +127,27 @@ export const projects: Project[] = [
         en: 'Athletic Sport Center home page with the heading “Limitlerini zorla” on a dark background'
       }
     },
+    status: 'done'
+  },
+  {
+    id: 'giresun-demo-siteler',
+    name: {tr: 'Giresun işletme demoları', en: 'Giresun business demos'},
+    kind: {tr: 'Demo çalışması', en: 'Demo work'},
+    summary: {
+      tr: 'Giresun’daki 20 işletmeye ayrı ayrı, üç boyutlu açılışlı demo web siteleri.',
+      en: 'Separate demo websites for 20 businesses in Giresun, each with a 3D opening.'
+    },
+    story: {
+      tr: 'Giresun’da 20 işletme için 20 ayrı demo site. Her birinin açılışında kaydırdıkça ilerleyen üç boyutlu bir sahne var. Yirmi açılış sahnesi demek, “bir tane daha yapayım” cümlesini yirmi kez kurmak demek.',
+      en: 'Twenty separate demo sites for twenty businesses in Giresun. Each one opens with a 3D scene that moves as you scroll. Twenty opening scenes means saying “just one more” twenty times.'
+    },
+    tech: {
+      tr: ['Next.js', 'React', 'TypeScript', 'Three.js', 'Tailwind CSS'],
+      en: ['Next.js', 'React', 'TypeScript', 'Three.js', 'Tailwind CSS']
+    },
+    noLink: {tr: 'Demolar henüz yayında değil.', en: 'The demos are not online yet.'},
+    cover: 'demos',
+    isNew: true,
     status: 'done'
   },
   {

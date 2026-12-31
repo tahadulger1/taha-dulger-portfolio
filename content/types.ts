@@ -3,7 +3,7 @@ export type Locale = 'tr' | 'en';
 /** Aynı metnin iki dildeki hâli. */
 export type Localized<T = string> = Record<Locale, T>;
 
-export type CoverId = 'planner' | 'vr';
+export type CoverId = 'planner' | 'vr' | 'demos';
 
 export type Project = {
   id: string;
