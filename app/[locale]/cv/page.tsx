@@ -36,7 +36,7 @@ export default function CvPage({params}: Props) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#eef3f8] sm:pb-10 print:pb-0 font-[family-name:var(--font-retro)] text-base lg:text-[15px] leading-relaxed text-[#1b1b2a] print:min-h-0 print:bg-white print:text-[8.5pt] print:leading-[1.36]">
+    <div className="min-h-screen bg-[#eef3f8] sm:pb-10 print:pb-0 font-[family-name:var(--font-retro)] text-base lg:text-[15px] leading-relaxed text-[#1b1b2a] print:min-h-0 print:bg-white print:text-[8.5pt] print:leading-[1.25]">
       <nav className="mx-auto flex max-w-[820px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 print:hidden">
         <Link href="/" className="py-2.5 text-[#0000c8] underline">
           {t('back')}

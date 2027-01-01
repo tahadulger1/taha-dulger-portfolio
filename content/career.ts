@@ -45,6 +45,13 @@ export const experience: Experience[] = [
 
 export const education: Education[] = [
   {
+    id: 'aof-ybs',
+    type: 'school',
+    title: {tr: 'Yönetim Bilişim Sistemleri (lisans, DGS ile)', en: 'Management Information Systems (bachelor’s, via the DGS transfer exam)'},
+    place: {tr: 'Açıköğretim Fakültesi (AÖF)', en: 'Open Education Faculty (AÖF)'},
+    note: {tr: '3. sınıf, devam ediyor', en: 'Third year, ongoing'}
+  },
+  {
     id: 'omu',
     type: 'school',
     title: {tr: 'Ön-Yüz Yazılım Geliştirme (ön lisans)', en: 'Front-End Software Development (associate degree)'},
@@ -64,6 +71,13 @@ export const education: Education[] = [
     type: 'program',
     title: {tr: 'Veri Analizi Okulu', en: 'Data Analysis School'},
     place: {tr: 'YÖK ve BTK Akademi', en: 'YÖK and BTK Akademi'},
+    note: {tr: 'Eğitim programı', en: 'Training programme'}
+  },
+  {
+    id: 'yz-icerik',
+    type: 'program',
+    title: {tr: 'Yapay Zekâ ile İçerik Üretimi', en: 'Content Creation with AI'},
+    place: {tr: 'BTK Akademi', en: 'BTK Akademi'},
     note: {tr: 'Eğitim programı', en: 'Training programme'}
   },
   {

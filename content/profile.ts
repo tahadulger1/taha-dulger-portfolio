@@ -35,7 +35,7 @@ export const profile = {
   } satisfies Localized
 };
 
-export const lastUpdated: Localized = {tr: 'Aralık 2026', en: 'December 2026'};
+export const lastUpdated: Localized = {tr: 'Ocak 2027', en: 'January 2027'};
 
 /** `npm run assets` ile /cv sayfasından üretilir. */
 export const cvFile = (locale: Locale) => `/files/Taha-Dulger-CV-${locale.toUpperCase()}.pdf`;
